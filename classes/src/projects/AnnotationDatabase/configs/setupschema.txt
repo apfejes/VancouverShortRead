@@ -1,0 +1,58 @@
+drop table regions;
+drop table annotations;
+drop table annotation_class;
+drop table source;
+
+CREATE TABLE regions(
+ region_id SERIAL PRIMARY KEY,
+ chromosome text,		/* the chromosome name: 15,X,M */
+ start_position integer,
+ end_position integer
+);
+
+CREATE TABLE annotations (
+ annotation_id SERIAL PRIMARY KEY,
+ annotation_class_id integer,
+ annotation_display_id text, /* annotation id used in the source: gene_id */
+ annotation_attributes text,
+ region_id integer, 
+ source_id integer
+);
+
+CREATE TABLE annotation_class (
+ annotation_class_id SERIAL PRIMARY KEY,
+ name text,	/* annotation name: GENE, PROMOTER */
+ description text
+);
+
+CREATE TABLE source (
+ source_id SERIAL PRIMARY KEY,
+ name text,
+ description text
+);
+
+CREATE TABLE library_bam_file_location (
+ name text,
+ file_location text,
+ index_file_location text,
+ working boolean
+);
+
+
+CREATE TABLE clinical_data (
+ library_name text,
+ patient_code text,
+ pfs_time integer, /*in days*/
+ pfs_code integer, /*true means the patient deceased, false means is living*/
+ os_time integer,
+ os_code integer
+);
+
+/* indexes */
+Create index region_cse on regions (chromosome, start_position, end_position);
+
+Create index annotations_all on annotations( annotation_class_id, annotation_display_id, annotation_attributes, region_id, source_id);
+Create index annotations_riciadisi on annotations(region_id, annotation_class_id, annotation_display_id, source_id);
+Create index annotations_ricisi on annotations(region_id, annotation_class_id, source_id);
+Create index annotations_riaci on annotations(region_id, annotation_class_id);
+Create index annotations_ri on annotations(region_id);

@@ -1,0 +1,311 @@
+
+CREATE TABLE library(
+ library_id SERIAL PRIMARY KEY,
+ sample_id integer,					/* link to the sample table */  
+ name text,							/* the internal name of the library : MM0044 */
+ reference text,					/* the internal ref of the library : SJ0095 */
+ read_length integer,				/* the maximal read length for the library */
+ read_length_alt integer,			/* other read sizes, if the library is mixed */
+ cancer boolean,					/* Cancer/Normal */
+ file_location text,				/* path to find primary data */
+ snp_file_location text,			/* path to find snp calls */
+ contact text,						/* information on the "owner" of the library */
+ protocol text,						/* the type of protocol from which the snps were derived - eg genome, RNA-Seq */
+ cell_line boolean,					/* primary/cell line */
+ platform_id int,					/* 454, illumina, etc */
+ PET boolean,						/* SET or PET */
+ keywords text						/* a field for storing keywords - eg, supergroups of libraries. */
+);
+
+
+CREATE TABLE sample(			/*copied from GSC LIMS */
+ sample_id SERIAL PRIMARY KEY,
+ anatomic_site text,
+ cell_line_name text,
+ cellular_condition text,
+ original_source_type_id integer,
+ original_source_name text,
+ passage_number text,
+ pathology text,
+ pathology_alias text,
+ pathology_grade text,
+ pathology_stage text,
+ pathology_type text,
+ sex text,
+ stage text,
+ strain_name text,
+ strain_mutant text,
+ biological_condition text,
+ original_source_description text,
+ xenograft_id text,
+ cell_line boolean,					/* primary/cell line */
+ tissue text,						/* the tissue of origin (eg. blood, breast, brain, etc) */
+ type text,							/* type of cancer (eg. lymphoma, carcinoma, etc) */
+ sub_type text,						/* subtype of cancer (eg. DLBCL, AML, ductal, etc) */ 
+ misc text,							/* misc information (eg. grage_II, stage_1, etc) */
+ location text
+);
+
+
+CREATE TABLE snp(					/* stores a simple coordinate, which can be used by any single base object */
+ snp_id SERIAL PRIMARY KEY,
+ chromosome text,
+ position integer, 
+ canonical char,
+ observed char);
+
+CREATE TABLE annotation(			/* stores compressed information about the SNP, which does not reflect a unique experiment conducted */
+ annotation_id SERIAL PRIMARY KEY,
+ snp_id integer NOT NULL,
+ xlat_id integer,				
+ notes text);
+
+CREATE TABLE annotation_insertions(			/* stores compressed information about the SNP, which does not reflect a unique experiment conducted */
+ annotation_id SERIAL PRIMARY KEY,
+ ins_id integer NOT NULL,
+ xlat_id integer,				
+ notes text);
+
+CREATE TABLE annotation_deletions(			/* stores compressed information about the SNP, which does not reflect a unique experiment conducted */
+ annotation_id SERIAL PRIMARY KEY,
+ del_id integer NOT NULL,
+ xlat_id integer,				
+ notes text);
+
+CREATE TABLE annotation_XLAT(
+ xlat_id SERIAL PRIMARY KEY,
+ field_name text,
+ Description text);
+
+CREATE TABLE platform(				/* stores various platform types, eg. illumina, 454, */
+ platform_id SERIAL PRIMARY KEY,
+ name text);
+
+
+CREATE TABLE observations(			/* stores information related to the observation of a single SNP occurance */
+ obs_id SERIAL PRIMARY KEY,
+ library_id integer NOT NULL,
+ snp_id integer NOT NULL,
+ coverage integer,					/* total coverage */
+ canonical_obs integer,				/* always the positive strand canonical base */
+ variation_obs integer,
+ quality double precision,			/* quality of the snp call */
+ Homozygous integer,
+ aligner_id integer,				/* the aligner used prior to the snp call */
+ pipeline_ver integer,				/* the pipeline used to sequence the sample */
+ manual_comment text,				/* Field for manual comments, eg, unreliable snp */
+ date_stamp date NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE insertions(			/* stores information related to the event of a single insertion occurance */
+ ins_id SERIAL PRIMARY KEY,
+ chromosome text,					/* chromosome location coordinate. If the deleted sequence is a repeat the exact location of the event is ambiguous therefore a region that the event has occurred is specified.*/
+ region_start integer, 				/* start of the region that deletion occurred - first canonical base to the left.*/ 								
+ region_end integer,				/* end of the region that deletion occurred - first canonical base to the right */
+ start_position integer,			/* the unambiguous position of the event*/ 
+ sequence text,						/* Sequence inserted at this position. */
+ date_stamp date NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE obs_ins(			/* stores information related to the observation of a insertion SNP occurance */
+ obs_id SERIAL PRIMARY KEY,
+ library_id integer NOT NULL,
+ ins_id integer NOT NULL,
+ quality double precision,			/* quality of the snp call */
+ aligner_id integer,				/* the aligner used prior to the snp call */
+ pipeline_ver text,					/* the pipeline used to sequence the sample */
+ manual_comment text,				/* Field for manual comments, eg, unreliable snp */
+ ref_obs integer,					/* number of times the reference was observed */
+ indel_obs integer,					/* number of times the indel was observed */
+ zygosity integer,                  /* zygosity status: 1:heterozygos, 0:homozygos, 2:hemizygos, -1: uncalled */
+ date_stamp date NOT NULL DEFAULT CURRENT_DATE
+);
+
+
+
+CREATE TABLE deletions(			/* stores information related to the event of a single deletion occurance */
+ del_id SERIAL PRIMARY KEY,
+ chromosome text,					/* chromosome location coordinate */
+ 								/* If the deleted sequence is a repeat the exact location of the event is ambiguous therefore a region that the event has occurred is specified.*/
+ region_start integer, 			/* start of the region that deletion occurred - first canonical base to the left.*/ 								
+ region_end integer,				/* end of the region that deletion occurred - first canonical base to the right */
+ start_position integer,					/* the unambiguous position of the event*/
+ length integer,						/* length of the deletion, as it may not match the coordinates. */
+ date_stamp date NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE obs_del(			/* stores information related to the observation of a single deletion occurance */
+ obs_id SERIAL PRIMARY KEY,
+ library_id integer NOT NULL,
+ del_id integer NOT NULL,
+ quality double precision,			/* quality of the snp call */
+ aligner_id integer,				/* the aligner used prior to the snp call */
+ pipeline_ver text,				/* the pipeline used to sequence the sample */
+ manual_comment text,				/* Field for manual comments, eg, unreliable snp */
+ ref_obs integer,					/* number of times the reference was observed */
+ indel_obs integer,					/* number of times the indel was observed */
+ zygosity integer,                  /* zygosity status: 1:heterozygos, 0:homozygos, 2:hemizygos, -1: uncalled */
+ date_stamp date NOT NULL DEFAULT CURRENT_DATE
+);
+
+
+CREATE TABLE fusions(			/* stores information related to the observation of a single SNP occurance */
+ ins_id SERIAL PRIMARY KEY,
+ first_chromosome text,				/* chromosome location coordinate */
+ second_chromosome text,			/* chromosome location coordinate */
+ first_position integer, 			/* last base of the insertion - last canonical base on chromosome 1*/
+ second_position integer,			/* end of the insertion - first missing canonical base to the "right" */
+ first_chr_direction boolean,		/* direction of the chromosome - true indicates base 1 would be on this fragment (ascending towards break) */
+ second_chr_direction boolean,		/* direction of the chromosome - false indicates base 1 would not be on this fragment (ascending away from break) */
+ aligner_id integer,				/* the aligner used prior to the snp call */
+ pipeline_ver integer,				/* the pipeline used to sequence the sample */
+ manual_comment text,				/* Field for manual comments, eg, unreliable snp */
+ date_stamp date NOT NULL DEFAULT CURRENT_DATE
+);
+
+CREATE TABLE inversions(			/* stores information related to the observation of a single SNP occurance */
+ inv_id SERIAL PRIMARY KEY,
+ chromosome text,					/* chromosome location coordinate */
+ start_position integer, 			/* start of the inversion - first canonical base to the left */
+ end_position integer,				/* end of the insertion - first canonical base to the right */
+ aligner_id integer,				/* the aligner used prior to the snp call */
+ pipeline_ver integer,				/* the pipeline used to sequence the sample */
+ manual_comment text,				/* Field for manual comments */
+ date_stamp date NOT NULL DEFAULT CURRENT_DATE
+);
+
+
+CREATE TABLE aligner_param(			/* information about how an observation was created */
+ aligner_id SERIAL PRIMARY KEY,
+ aligner text,
+ aligner_ver text,
+ snp_caller text,
+ snp_caller_ver text,
+ min_aln_qual_used integer,			/* minimum alignment quality, if used for filtering */
+ min_base_qual_used integer,		/* minimum base quality, if used for filtering */
+ manual_comment text						/* any comments the user may have on the parameters chosen in processing the raw data and calling SNPs */
+ );
+
+CREATE TABLE validation(
+ snp_id integer,
+ library_id integer,
+ success boolean,
+ method text,						/* how the validation was done, eg, pcr */
+ notes text); 
+ 
+CREATE TABLE version (				/* stores the current database version */
+ version integer,
+ date date);
+ 
+INSERT INTO version values (4, current_date);
+ 
+CREATE TABLE matched_normals (				/* stores pairs of matched normal sets.  */
+ matching_id SERIAL PRIMARY KEY,
+ library_id_cancer integer,
+ library_id_normal integer);
+ 
+CREATE TABLE snplock (					/* a proxy table for locking the snp table, which isn't necessary otherwise. */
+ placeholder boolean);
+ 
+/*#####################################
+# create triggers	
+#####################################*/
+
+CREATE LANGUAGE plpgsql;
+
+
+
+/*###################################
+ #      Post process               #
+ ####################################*/
+ 
+alter table observations alter COLUMN obs_id type bigint;
+ 
+ 
+/*############################
+#  create indices            #
+############################*/
+
+/* structure tables */
+
+/* snp table */ 
+Create index index_cpo on snp (chromosome, position, canonical, observed);
+Create index index_cpo on snp (chromosome, position, observed);
+Create index index_cp on snp (chromosome,position);
+Create index index_c on snp (chromosome);
+
+/* insertions */
+
+Create index insertions_cse on insertions (chromosome,region_start,region_end);
+Create index ins_index_s on insertions (start_position);
+Create index ins_index_c on insertions (chromosome);
+Create index ins_index_cs on insertions (chromosome,start_position);
+Create index ins_index_css on insertions (chromosome,start_position,sequence);
+Create index insertions_cs on insertions (chromosome,region_start);
+Create index insertions_ce on insertions (chromosome,region_end);
+Create index ins_index_crrss on insertions (chromosome,region_start, sequence, region_end, start_position);
+Create index ins_index_cssrsre on insertions (chromosome, start_position, sequence, region_start, region_end);
+Create index ins_index_icrr on insertions (ins_id, chromosome, region_start, region_end);
+
+/* deletions */
+Create index del_index_s on deletions (start_position);
+Create index deletions_cse on deletions (chromosome,region_start,region_end);
+Create index deletions_crs on deletions (chromosome,region_start);
+Create index deletions_cre on deletions (chromosome,region_end);
+Create index del_index_cs on deletions (chromosome,start_position);
+Create index del_index_csl on deletions (chromosome,start_position,length);
+Create index del_index_crrsl on deletions (chromosome,region_start, region_end, start_position,length);
+Create index del_index_cslrsre on deletions (chromosome, start_position, length, region_start, region_end);
+Create index del_index_icrr on deletions (del_id, chromosome, region_start, region_end);
+
+
+/*  ##Annotation tables## */
+
+/* snp tables */
+Create index annotation_snpid on annotation (snp_id);
+Create index annotation_type on annotation (xlat_id);
+Create index annotation_snpidxlatid on annotation (snp_id, xlat_id);
+
+/* insertions */
+Create index annot_ins_index_ix on annotation_insertions (ins_id, xlat_id);
+Create index annot_ins_index_x on annotation_insertions (xlat_id);
+
+
+/* deletions */
+Create index annot_del_index_ix on annotation_deletions (del_id, xlat_id);
+Create index annot_del_index_x on annotation_deletions (xlat_id);
+
+/*  ## Observation Tables##  */
+
+/* snps tables */
+Create index observations_libid on observations (library_id);
+Create index observations_libaln on observations (library_id, aligner_id);
+Create index observations_snpid on observations (snp_id);
+Create index observations_lbs on observations (library_id,snp_id);
+Create index observations_lbsq on observations (library_id,snp_id,quality);
+
+/* insertions */
+Create index obs_ins_all on obs_ins (ins_id, library_id, quality, aligner_id, pipeline_ver, manual_comment, ref_obs, indel_obs);
+Create index obs_ins_libid on obs_ins (library_id);
+Create index obs_ins_libaln on obs_ins (library_id, aligner_id);
+Create index obs_ins_id on obs_ins (ins_id);
+Create index obs_ins_idlib on obs_ins (ins_id, library_id);
+Create index obs_ins_ial on obs_ins (ins_id,library_id,aligner_id);
+
+/* deletions */
+Create index obs_del_all on obs_del (del_id, library_id, quality, aligner_id, pipeline_ver, manual_comment, ref_obs, indel_obs);
+Create index obs_del_id on obs_del (del_id);
+Create index obs_del_libid on obs_del (library_id);
+Create index obs_del_libaln on obs_del (library_id, aligner_id);
+Create index obs_del_idlib on obs_del (del_id, library_id);
+Create index obs_del_dal on obs_del (del_id,library_id,aligner_id);
+
+/* library table */
+Create index library_cancer on library (cancer);
+Create index library_id on library (library_id);
+Create index library_id_cancer on library (library_id,cancer);
+Create index library_id_name_sample_id on library (name, library_id, sample_id);
+
+
+ 
+

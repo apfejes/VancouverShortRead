@@ -1,0 +1,2177 @@
+<project name="VancouverShortReadAnalysisPackage" basedir="." default="build">
+
+	<!-- ========================= PROPERTIES ============================= -->
+
+	<property file="build.properties" />
+		<property name="lib" location="lib" />
+		<property name="tmp" location="tmp" />
+		<property name="jarsToDeploy" location="jars" />
+		<property name="classes" location="classes" />
+		<property name="srcDir" location="src" />
+		<property name="BUILT_BY" value="Vancouver Short Read Analysis Package" />
+		<property name="COMPILE_DEBUG_FLAG" value="true" />
+
+	<property name="fp4" value="fp4" />
+		<property name="SeparateReads" value="SeparateReads.jar" />
+		<property name="SortFiles" value="SortFiles.jar" />
+		<property name="SeparateBedReads" value="SeparateBedReads.jar" />
+		<property name="FindPeaks" value="FindPeaks.jar" />
+		<property name="MapHeaderInfo" value="MapHeaderInfo.jar" />
+	
+	<property name="fc" value="conversion_util" />
+		<property name="MaqPetToBed" value="MaqPetToBed.jar" />
+		<property name="ConvertToAce" value="ConvertToAce.jar" />
+		<property name="MaqToReadFormat" value="MaqToReadFormat.jar" />
+		<property name="ConvertToBed" value="ConvertToBed.jar" />
+		<property name="BowtieToBedFormat" value="BowtieToBedFormat.jar" />
+
+	<property name="tr" value="transcripter" />
+		<property name="PSNPAnalysisPipeline" value="PSNPAnalysisPipeline.jar" />
+		<property name="TranscriptBiasAnalysis" value="TranscriptBiasAnalysis.jar" />
+		<property name="Transcript_analysis" value="Transcript_analysis.jar" />
+		<property name="GenomicAlignmentAnalysis" value="GenomicAlignmentAnalysis.jar" />
+		<property name="SNPAnalysis" value="SNPAnalysis.jar" />
+
+	<property name="ff" value="findfeatures" />
+		<property name="FindFeatures" value="FindFeatures.jar" />
+		<property name="RegionToAberations" value="RegionToAberations.jar" />
+
+	<property name="utils" value="utilities" />
+		<property name="QualityReport" value="QualityReport.jar" />
+		<property name="GenomeViewer" value="AlignSlice.jar" />
+		<property name="TwoWayVenn" value="TwoWayVenn.jar" />
+
+	<property name="vardb" value="variation_db" />
+		<property name="AlignmentScrape" value="AlignmentScrape.jar" />
+		<property name="getSNPbyName" value="getSNPbyName.jar" />
+		<property name="ConcordanceIndel" value="ConcordanceIndel.jar" />
+		<property name="ConcordanceIndelExternal" value="ConcordanceIndelExternal.jar" />
+		<property name="getDatabaseDetails" value="getDatabaseDetails.jar" />
+		<property name="getAllCancerSNPs" value="getAllCancerSNPs.jar" />
+		<property name="ExperimentalRecord" value="ExperimentalRecord.jar" />
+		<property name="getSNPsById" value="getSNPsById.jar" />
+		<property name="getSNPsBatch" value="getSNPsBatch.jar" />
+		<property name="getSNPsInRegion" value="getSNPsInRegion.jar" />
+		<property name="getSNPsSubtractNormals" value="getSNPsSubtractNormals.jar" />
+		<property name="metricSNPConcordance" value="metricSNPConcordance.jar" />
+		<property name="metricIndelConcordance" value="metricIndelConcordance.jar" />
+		<property name="metricIndelConcordanceExternal" value="metricIndelConcordanceExternal.jar" />
+		<property name="metricSNPsMatchedLibraries" value="metricSNPsMatchedLibraries.jar" />
+		<property name="importSNPs" value="importSNPs.jar" />
+		<property name="importIndels" value="importIndels.jar" />
+		<property name="importSNPAnnotations" value="importSNPAnnotations.jar" />
+	
+	<property name="vplibs" value="VSRAPlibs" />
+		<property name="vplibsJar" value="vancouver_package.jar" />
+
+
+	<!-- ========================= CLASSPATH ============================= -->
+
+	<!-- system classpath lower priority to anything defined in this file -->
+	<property name="build.sysclasspath" value="last" />
+
+	<path id="project.class.path">
+		<fileset dir="${lib}">
+			<include name="**/*.jar" />
+		</fileset>
+	</path>
+
+	<!-- =========================== TASKS =============================== -->
+
+
+	<!-- common tasks for all builds -->
+	<target name="build" depends="clean,compile">
+	</target>
+
+	<target name="buildall" depends="clean,initfp,inittr,initff,initfc,initutils,initvardb,compile,buildfp,buildtr,buildff,buildfc,buildutils,buildvardb,trtestdata,fptestdata,buildvardb,changelog,releasenotes,buildlibs">
+	</target>
+
+	<!-- fp suite build -->
+	<target name="fpsuite" depends="cleanfp,initfp,compile,buildfp,fptestdata,changelog,releasenotes">
+	</target>
+
+	<target name="buildfp" depends="FindPeaks,SeparateReads,SortFiles,GenomeViewer">
+	</target>
+
+	<!-- conversion utils build -->
+	<target name="fcsuite" depends="cleanfc,initfc,compile,buildfc,changelog,releasenotes">
+	</target>
+
+	<target name="buildfc" depends="ConvertToBed,ConvertToAce,MaqPetToBed,BowtieToBedFormat">
+	</target>
+
+	<!-- transcript/genomic tool build -->
+	<target name="trsuite" depends="cleantr,inittr,compile,buildtr,configfile,trtestdata,changelog,releasenotes">
+	</target>
+
+	<target name="buildtr" depends="TranscriptBiasAnalysis,PSNPAnalysisPipeline,SNPAnalysis,GenomicAlignmentAnalysis">
+	</target>
+
+	<!-- findFeatures build -->
+	<target name="ffsuite" depends="cleanff,initff,compile,buildff,changelog,releasenotes">
+	</target>
+
+	<target name="buildff" depends="FindFeatures,RegionToAberations">
+	</target>
+
+	<!-- utilities build -->
+	<target name="utils" depends="cleanutils,initutils,compile,buildutils">
+	</target>
+
+	<target name="buildutils" depends="QualityReport,GenomeViewer,TwoWayVenn">
+	</target>
+
+	<!-- variation database build -->
+	<target name="vardb" depends="cleanvardb,initvardb,compile,buildvardb">
+	</target>
+
+	<target name="buildvardb" depends="AlignmentScrape,getSNPbyName, getDatabaseDetails,getAllCancerSNPs,ExperimentalRecord, getSNPsById,
+		getSNPsBatch, getSNPsInRegion, getSNPsSubtractNormals, metricSNPConcordance, metricIndelConcordance, metricIndelConcordanceExternal,
+		metricSNPsMatchedLibraries, importSNPs, importIndels, conffiles, importSNPAnnotations">
+	</target>
+
+	<!-- build of libraries. -->
+	<target name="libs" depends="vplibsCompile">
+	</target>
+
+	<target name="buildlibs" depends="cleanlibs,initlibs,compile,libs">
+	</target>
+
+
+	<target name="clean">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${classes}" />
+			<fileset dir="${jarsToDeploy}" />
+			<fileset dir="${jarsToDeploy}/${fp4}" />
+			<fileset dir="${jarsToDeploy}/${tr}" />
+			<fileset dir="${jarsToDeploy}/${ff}" />
+			<fileset dir="${jarsToDeploy}/${fc}" />
+			<fileset dir="${jarsToDeploy}/${MRE}" />
+			<fileset dir="${jarsToDeploy}/${vardb}" />
+			<fileset dir="${jarsToDeploy}/${vplibs}" />
+
+		</delete>
+	</target>
+
+	<target name="cleanfp">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${jarsToDeploy}/${fp4}" />
+		</delete>
+	</target>
+
+	<target name="cleanfc">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${jarsToDeploy}/${fc}" />
+		</delete>
+	</target>
+
+	<target name="cleanff">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${jarsToDeploy}/${ff}" />
+		</delete>
+	</target>
+
+	<target name="cleantr">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${jarsToDeploy}/${tr}" />
+		</delete>
+	</target>
+
+	<target name="cleanutils">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${jarsToDeploy}/${utils}" />
+		</delete>
+	</target>
+
+	<target name="cleanvardb">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${jarsToDeploy}/${vardb}" />
+		</delete>
+	</target>
+
+	<target name="cleanlibs">
+		<!-- clean out directories from previous builds -->
+		<delete includeEmptyDirs="true" failonerror="false">
+			<fileset dir="${jarsToDeploy}/${vplibs}" />
+		</delete>
+	</target>
+
+	<target name="initfp">
+		<mkdir dir="/${jarsToDeploy}/${fp4}" />
+	</target>
+
+	<target name="initff">
+		<mkdir dir="/${jarsToDeploy}/${ff}" />
+	</target>
+
+	<target name="inittr">
+		<mkdir dir="/${jarsToDeploy}/${tr}" />
+	</target>
+
+	<target name="initfc">
+		<mkdir dir="/${jarsToDeploy}/${fc}" />
+	</target>
+
+	<target name="initutils">
+		<mkdir dir="/${jarsToDeploy}/${utils}" />
+	</target>
+
+	<target name="initvardb">
+		<mkdir dir="/${jarsToDeploy}/${vardb}" />
+	</target>
+
+	<target name="initlibs">
+		<mkdir dir="/${jarsToDeploy}/${vplibs}" />
+	</target>
+
+	<target name="compile">
+		<mkdir dir="${classes}" />
+		<!-- compile java source files -->
+		<javac srcdir="${srcDir}" destdir="${classes}" debug="${COMPILE_DEBUG_FLAG}" target="1.6" source="1.6">
+			<classpath refid="project.class.path" />
+		</javac>
+	</target>
+
+
+	<!-- =========================== GenomeViewer =============================== -->
+
+	<target name="GenomeViewer" depends="compile,initutils">
+		<delete file="${jarsToDeploy}/${utils}/${GenomeViewer}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.genomeViewer.AlignSlice" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${utils}/${GenomeViewer}" manifest="${tmp}/MANIFEST.MF">
+			<fileset dir="${classes}" includes="src/projects/genomeViewer/AlignSlice.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/WigwriterBuffered.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/Coverage.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== MaqPetToBed =============================== -->
+
+	<target name="MaqPetToBed" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fc}/${MaqPetToBed}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.MaqPetToBedFormat" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fc}/${MaqPetToBed}" manifest="${tmp}/MANIFEST.MF">
+			<fileset dir="${classes}" includes="src/fileUtilities/MaqPetToBedFormat.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Histogram.class" />
+			<fileset dir="${classes}" includes="src/lib/BitOperations.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Bedwriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SETLocation.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+	<!-- =========================== MapHeaderInfo =============================== -->
+
+	<target name="MapHeaderInfo" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${MapHeaderInfo}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.MapHeaderInfo" />
+			<attribute name="Built-By" value="Timothee Cezard, Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${MapHeaderInfo}" manifest="${tmp}/MANIFEST.MF">
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/BitOperations.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Parameters.class" />
+			<fileset dir="${classes}" includes="src/fileUtilities/MapHeaderInfo.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== ConvertToAce =============================== -->
+
+	<target name="ConvertToAce" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fc}/${ConvertToAce}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.ConvertToAce" />
+			<attribute name="Built-By" value="Timothee Cezard, Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fc}/${ConvertToAce}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/sam-1.42.jar" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/BitOperations.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AceWriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BowtieIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Generic_AlignRead_Iterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MapviewMAQIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/SAMIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedLinkedList.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedListItem.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Parameters.class" />
+			<fileset dir="${classes}" includes="src/fileUtilities/MaqPetToBedFormat.class" />
+			<fileset dir="${classes}" includes="src/fileUtilities/ConvertToAce.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== ConvertToBed =============================== -->
+
+
+	<target name="ConvertToBed" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fc}/${ConvertToBed}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.ConvertToBed" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fc}/${ConvertToBed}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/sam-1.42.jar" />
+			<fileset dir="${classes}" includes="src/fileUtilities/ConvertToBed.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/Exon_Junction_Map.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Bedwriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BedIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BowtieIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Generic_AlignRead_Iterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/IntervalIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQJunctionMapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/SAMIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedLinkedList.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedListItem.class" />
+			<fileset dir="${classes}" includes="src/lib/BitOperations.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQRyanMap.class" />
+
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SimpleAlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+
+
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== SeparateReads =============================== -->
+
+	<target name="SeparateReads" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fp4}/${SeparateReads}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.SeparateReads" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fp4}/${SeparateReads}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/sam-1.42.jar" />
+
+			<fileset dir="${classes}" includes="src/fileUtilities/SeparateReads.class" />
+
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/GffIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BedIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BowtieIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/IntervalIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MapviewMAQIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/SAMIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedLinkedList.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedListItem.class" />
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Generic_AlignRead_Iterator.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== SortFiles =============================== -->
+
+	<target name="SortFiles" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fp4}/${SortFiles}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.SortFiles" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fp4}/${SortFiles}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/sam-1.42.jar" />
+
+			<fileset dir="${classes}" includes="src/fileUtilities/SortFiles.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/GffIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BedIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BowtieIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/IntervalIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Generic_AlignRead_Iterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MapviewMAQIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/SAMIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedLinkedList.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedListItem.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+	<!-- =========================== MaqToReadFormat =============================== -->
+
+	<target name="MaqToReadFormat" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fc}/${MaqToReadFormat}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.MaqToReadFormat" />
+			<attribute name="Built-By" value="Timothee Cezard" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fc}/${MaqToReadFormat}" manifest="${tmp}/MANIFEST.MF">
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces.FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces.MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects.AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/fileUtilities/MaqToReadFormat.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/BitOperations.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Bedwriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SETLocation.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AligneReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== FindPeaks =============================== -->
+
+
+	<target name="FindPeaks" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fp4}/${FindPeaks}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.findPeaks.FindPeaks" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fp4}/${FindPeaks}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/sam-1.42.jar" />
+			<fileset dir="${classes}" includes="src/lib/BitOperations.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Coverage.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Histogram.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/FloatingPoint.class" />
+			<fileset dir="${classes}" includes="src/lib/RandomAlignedReadGenerator.class" />
+			<fileset dir="${classes}" includes="src/lib/StatisticsTools.class" />
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BedIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BedGraphWriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BowtieIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ExonerateIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/GffIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Generic_AlignRead_Iterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/IntervalIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MapviewMAQIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/PushBackIteratorWrapper.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ReadReader.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/SAMIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedLinkedList.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedListItem.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/WigwriterBuffered.class" />
+
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/FFInt.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/ReducedAlignedRead.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Graphics/BasicImage.class" />
+			<fileset dir="${classes}" includes="src/lib/Graphics/GraphImage.class" />
+
+			<fileset dir="${classes}" includes="src/projects/findPeaks/FindPeaks.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/Functions.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/Distribution.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/DuplicateFiltering.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/FP_Output.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/FPConstants.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/PeakDataSetChild.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/PeakDataSetParent.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/PeakLocator.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/PeakLocatorSaturation.class" />
+
+			<fileset dir="${classes}" includes="src/lib/FDR/ApplyCompare.class" />
+			<fileset dir="${classes}" includes="src/lib/FDR/ApplyControl.class" />
+			<fileset dir="${classes}" includes="src/lib/FDR/HyperbolicControl.class" />
+			<fileset dir="${classes}" includes="src/lib/FDR/LanderWatermanTheory.class" />
+			<fileset dir="${classes}" includes="src/lib/FDR/MakePairs.class" />
+			<fileset dir="${classes}" includes="src/lib/FDR/MC_Simulation.class" />
+			<fileset dir="${classes}" includes="src/lib/FDR/LinearRegressionPerpendicular.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/PeakPairIdx.class" />
+
+			<fileset dir="${classes}" includes="src/projects/findPeaks/filewriters/PeakWriter.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/filewriters/RegionWriter.class" />
+
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Compare.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Map_i.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Map_f.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/MapStore.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/MinPeakDesc.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/PairDistance.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Parameters.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Peakdesc.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/PeakStats.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/PeakStore.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/SaturationDataHolder.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/SaturationDataHolder$bundle.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/SeqStore.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== Test data =============================== -->
+
+	<target name="fptestdata">
+		<copy todir="${jarsToDeploy}/${fp4}">
+			<fileset dir="testdata" />
+		</copy>
+	</target>
+
+	<!-- =========================== Change log =============================== -->
+
+	<target name="changelog">
+		<copy file="Changelog.txt" todir="${jarsToDeploy}">
+		</copy>
+	</target>
+
+	<!-- =========================== Release Notes ============================ -->
+
+	<target name="releasenotes">
+		<copy file="release_notes.txt" todir="${jarsToDeploy}">
+		</copy>
+	</target>
+
+	<!-- =========================== Configuration Files ============================ -->
+
+	<target name="conffiles">
+		<copy file="lib/PSQL.conf" todir="${jarsToDeploy}/${vardb}">
+		</copy>
+		<copy file="lib/constants_hg18.conf" todir="${jarsToDeploy}/${vardb}">
+		</copy>
+		<copy file="lib/constants_hg19.conf" todir="${jarsToDeploy}/${vardb}">
+		</copy>
+
+	</target>
+
+
+	<!-- ********************* Transcriptome Tools *************************** -->
+
+	<!-- =========================== PSNPAnalysisPipeline =============================== -->
+
+	<target name="PSNPAnalysisPipeline" depends="compile,inittr">
+		<delete file="${jarsToDeploy}/${tr}/${PSNPAnalysisPipeline}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.transcriptome_analysis.SNP_Detection.PSNPAnalysisPipeline" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${tr}/${PSNPAnalysisPipeline}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			<zipfileset src="lib/sam-1.42.jar" />
+			<fileset dir="${classes}" includes="src/transcriptome_analysis/SNP_Detection/PSNPAnalysisPipeline.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/Chromosome.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/LoadReads.class" />
+			<fileset dir="${classes}" includes="src/lib/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/SNPDB.class" />
+			<fileset dir="${classes}" includes="src/lib/Histogram.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/SAMIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedLinkedList.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedListItem.class" />
+			<fileset dir="${classes}" includes="src/lib/mysql_wrapper.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ReducedAlignedReads.class" />
+			<fileset dir="${classes}" includes="src/lib/mysql_wrapper.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/DoesNotMatchException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/OverflowException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQJunctionMapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/PSNPwriter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQRyanMap.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SimpleAlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/BitOperations.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+			<fileset dir="${classes}" includes="src/transcriptome_analysis/SNP_Detection/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/Exon_Junction_Map.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/Transcript_Bias.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/Process_Exons.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/WigwriterBuffered.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== GenomicAlignmentAnalysis =============================== -->
+
+	<target name="GenomicAlignmentAnalysis" depends="compile,inittr">
+		<delete file="${jarsToDeploy}/${tr}/${GenomicAlignmentAnalysis}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.transcriptome_analysis.Genome_Alignment.GenomicAlignmentAnalysis" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${tr}/${GenomicAlignmentAnalysis}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			<fileset dir="${classes}" includes="src/transcriptome_analysis/Genome_Alignment/GenomicAlignmentAnalysis.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/Chromosome.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/Histogram.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Bedwriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/WigwriterBuffered.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/DoesNotMatchException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/OverflowException.class" />
+
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== Config File =============================== -->
+
+	<target name="configfile">
+		<copy file="lib/constants.conf" todir="${jarsToDeploy}/${tr}" />
+	</target>
+
+
+	<!-- =========================== Test data =============================== -->
+
+	<target name="trtestdata">
+		<copy todir="${jarsToDeploy}/${tr}">
+			<fileset dir="testdata" />
+		</copy>
+	</target>
+
+
+	<!-- =========================== TranscriptBiasAnalysis =============================== -->
+
+	<target name="TranscriptBiasAnalysis" depends="compile,inittr">
+		<delete file="${jarsToDeploy}/${tr}/${TranscriptBiasAnalysis}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.transcriptome_analysis.Genome_Alignment.TranscriptBiasAnalysis" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${tr}/${TranscriptBiasAnalysis}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<fileset dir="${classes}" includes="src/transcriptome_analysis/Genome_Alignment/GenomicAlignmentAnalysis.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/Chromosome.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Histogram.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+
+	<!-- =========================== SNPAnalysis =============================== -->
+
+	<target name="SNPAnalysis" depends="compile,inittr">
+		<delete file="${jarsToDeploy}/${tr}/${SNPAnalysis}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.transcriptome_analysis.SNP_Detection.SNPAnalysis" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${tr}/${SNPAnalysis}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			<fileset dir="${classes}" includes="src/transcriptome_analysis/SNP_Detection/SNPAnalysis.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/Chromosome.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/SNPDB.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Bedwriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== Transcript_analysis =============================== -->
+
+	<target name="Transcript_analysis" depends="compile,inittr">
+		<delete file="${jarsToDeploy}/${tr}/${Transcript_analysis}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.transcriptome_analysis.Transcriptome_Alignment.Transcript_analysis" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${tr}/${Transcript_analysis}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			<fileset dir="${classes}" includes="src/transcriptome_analysis/Transcriptome_Alignment/Transcript_analysis.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ExonerateIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Counter.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== FindFeatures =============================== -->
+
+	<target name="FindFeatures" depends="compile,initff">
+		<delete file="${jarsToDeploy}/${ff}/${FindFeatures}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.findFeatures.FindFeatures" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${ff}/${FindFeatures}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			<fileset dir="${classes}" includes="src/projects/findFeatures/FindFeatures.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/Exon_Overlap.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/GSC_Aberation_Iterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Aberation.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Aberation_Deletion.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Aberation_Insertion.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Aberation_SNP.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+	<!-- =========================== RegionToAberations =============================== -->
+
+	<target name="RegionToAberations" depends="compile,initff">
+		<delete file="${jarsToDeploy}/${ff}/${RegionToAberations}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.RegionToAberations" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${ff}/${RegionToAberations}" manifest="${tmp}/MANIFEST.MF">
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			<fileset dir="${classes}" includes="src/fileUtilities/RegionToAberations.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+	<!-- =========================== BowtieToBed =============================== -->
+
+	<target name="BowtieToBedFormat" depends="compile,initfp">
+		<delete file="${jarsToDeploy}/${fc}/${BowtieToBedFormat}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.fileUtilities.BowtieToBedFormat" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${fc}/${BowtieToBedFormat}" manifest="${tmp}/MANIFEST.MF">
+			<fileset dir="${classes}" includes="src/fileUtilities/BowtieToBedFormat.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/Histogram.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedResultException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/AlignedReadsIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BowtieIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SeqReducedAlignedRead.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	<!-- =========================== QualityReport =============================== -->
+
+	<target name="QualityReport" depends="compile,initutils">
+		<delete file="${jarsToDeploy}/${utils}/${QualityReport}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.maq_utilities.QualityReport" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${utils}/${QualityReport}" manifest="${tmp}/MANIFEST.MF">
+			<fileset dir="${classes}" includes="src.projects.maq_utilities.QualityReport.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+
+
+			<!-- file iterators and utilities -->
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BedIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/BowtieIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandExtUtilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Generic_AlignRead_Iterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/GffIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/IntervalIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MapviewMAQIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/SAMIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedLinkedList.class" />
+			<fileset dir="${classes}" includes="src/lib/SortedListItem.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQouter.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQinner.class" />
+
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+	<!-- =========================== AlignmentScrape =============================== -->
+
+	<target name="AlignmentScrape" depends="compile,initvardb">
+		<delete file="${jarsToDeploy}/${vardb}/${AlignmentScrape}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.AlignmentScrape" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${AlignmentScrape}" manifest="${tmp}/MANIFEST.MF">
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/AlignmentScrape.class" />
+			<fileset dir="${classes}" includes="src/lib/Chromosome.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/ConstantsFile.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Histogram.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ReducedAlignedReads.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/DoesNotMatchException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/OverflowException.class" />
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/Exon_Junction_Map.class" />
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FastaIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/MAQmapIterator.class" />
+
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/MAQRyanMap.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SimpleAlignedRead.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQL_SNP_insert.class" />
+
+
+			<!-- from chromosome. -->
+			<fileset dir="${classes}" includes="src/lib/Error_handling/DoesNotMatchException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/OverflowException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/WigwriterBuffered.class" />
+
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SimpleAlignedRead.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/DoesNotMatchException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/OverflowException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/ElandIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Generic_AlignRead_Iterator.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+
+
+			<!-- from reduced aligned read -->
+			<fileset dir="${classes}" includes="src/lib/objects/AlignedRead.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/ReducedAlignedRead.class" />
+
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/Parameters.class" />
+			<fileset dir="${classes}" includes="src/projects/findPeaks/objects/PeakStats.class" />
+
+			<!-- from utilities -->
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class"/>
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+
+
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+	<!-- =========================== TwoWayVenn =============================== -->
+
+	<target name="TwoWayVenn" depends="compile,initutils">
+		<delete file="${jarsToDeploy}/${utils}/${TwoWayVenn}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.graphics.TwoWayVenn" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${utils}/${TwoWayVenn}" manifest="${tmp}/MANIFEST.MF">
+			<fileset dir="${classes}" includes="src/projects/graphics/TwoWayVenn.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Graphics/SVGWriter.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+	<!-- =========================== getSNPbyName =============================== -->
+
+	<target name="getSNPbyName" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${getSNPbyName}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.getSNPsByName" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${getSNPbyName}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/getSNPsByName.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/SNPsInRegion.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+	<!-- =========================== getAllCancerSNPs =============================== -->
+
+	<target name="getAllCancerSNPs" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${getAllCancerSNPs}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.getAllCancerSNPs" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${getAllCancerSNPs}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/getAllCancerSNPs.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />	
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/SNPsInRegion.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/EnsemblMaps.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/SNPRecord.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/TreeNode.class" />
+				
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+
+
+
+	<!-- =========================== ExperimentalRecord =============================== -->
+
+	<target name="ExperimentalRecord" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${ExperimentalRecord}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.ExperimentalRecord" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${ExperimentalRecord}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/ExperimentalRecord.class" />
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" /> 
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Indel.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Variation.class" />
+			<fileset dir="${classes}" includes="src/lib/Time.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/IndelsInRegion.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/JunctionSnps.class" />	
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLroutines.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/SNPsInRegion.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/EnsemblMaps.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Location.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/SNPRecord.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/TreeNode.class" />
+		
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+	<!-- =========================== getSNPsById =============================== -->
+
+	<target name="getSNPsById" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${getSNPsById}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.getSNPsById" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${getSNPsById}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/getSNPsById.class" />
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileIn.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Indel.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Variation.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLroutines.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/SNPsInRegion.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/EnsemblMaps.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Location.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/SNPRecord.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/TreeNode.class" />
+			
+			
+			
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+	<!-- =========================== getSNPsBatch =============================== -->
+
+	<target name="getSNPsBatch" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${getSNPsBatch}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.getSNPsBatch" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${getSNPsBatch}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/getSNPsBatch.class" />
+
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Indel.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Variation.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/AndySnpIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/CGIIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/dbSNP130Iterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/Generic_SNP_Iterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/GFF3_SNP_Iterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/MaqSnpIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/PileupSnpIterator_Flagged.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/SAMSnpIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/SNVMixSNPIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/VCFIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/VCFIteratorCustom.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/WTSSPipelineSNPIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLroutines.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/SNPsInRegion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/EnsemblMaps.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Location.class" />					
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/SNPRecord.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/TreeNode.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+	<!-- =========================== getSNPsInRegion =============================== -->
+
+	<target name="getSNPsInRegion" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${getSNPsInRegion}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.getSNPsInRegion" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${getSNPsInRegion}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/getSNPsInRegion.class" />
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileIn.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/SNPsInRegion.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/EnsemblMaps.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/SNPRecord.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/TreeNode.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+	<!-- =========================== getSNPsSubtractNormals =============================== -->
+
+	<target name="getSNPsSubtractNormals" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${getSNPsSubtractNormals}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.getSNPsSubtractNormals" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${getSNPsSubtractNormals}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/getSNPsSubtractNormals.class" />
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Ensembl.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />	
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/SNPsInRegion.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/EnsemblMaps.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/SNPRecord.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/TreeNode.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	
+	<!-- =========================== metricSNPConcordance =============================== -->
+
+	<target name="metricSNPConcordance" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${metricSNPConcordance}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.metricSNPConcordance" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${metricSNPConcordance}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/metricSNPConcordance.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />	
+			<fileset dir="${classes}" includes="src/lib/objects/Indel.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/IndelCoordinates.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Variation.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/Concordance.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLroutines.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Location.class" />
+
+				
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+	
+	
+
+	<!-- =========================== metricIndelConcordance =============================== -->
+
+	<target name="metricIndelConcordance" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${metricIndelConcordance}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.metricIndelConcordance" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${metricIndelConcordance}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/metricIndelConcordance.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Indel.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/IndelCoordinates.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Variation.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/Concordance.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLroutines.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Location.class" />
+	
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	
+	
+	<!-- =========================== metricIndelConcordanceExternal =============================== -->
+
+	<target name="metricIndelConcordanceExternal" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${metricIndelConcordanceExternal}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.metricIndelConcordanceExternal" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${metricIndelConcordanceExternal}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/metricIndelConcordanceExternal.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Indel.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/IndelCoordinates.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Variation.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/GenericIndelIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/GffIndelIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/WtssPipeLineIndelIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/Concordance.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLroutines.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Location.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+	
+	
+	
+
+	<!-- =========================== metricSNPsMatchedLibraries =============================== -->
+
+	<target name="metricSNPsMatchedLibraries" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${metricSNPsMatchedLibraries}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.metricSNPsMatchedLibraries" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${metricSNPsMatchedLibraries}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/metricSNPsMatchedLibraries.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />				
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/MatchedPair.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+
+						
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+
+
+
+	<!-- =========================== importSNPs =============================== -->
+
+	<target name="importSNPs" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${importSNPs}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.importSNPs" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${importSNPs}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/importSNPs.class" />
+	
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileIn.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />	
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/AndySnpIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/CGIIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/dbSNP130Iterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/Generic_SNP_Iterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/GFF3_SNP_Iterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/MaqSnpIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/PileupSnpIterator_Flagged.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/SAMSnpIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/SNVMixSNPIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/VCFIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/VCFIteratorCustom.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/WTSSPipelineSNPIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/CommentFile.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQL_SNP_insert.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />	
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+
+	
+	<!-- =========================== importIndels =============================== -->
+
+	<target name="importIndels" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${importIndels}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.importIndels" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${importIndels}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/importIndels.class" />
+	
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileIn.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />	
+			<fileset dir="${classes}" includes="src/lib/objects/Indel.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/GenericIndelIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/GffIndelIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/Iterators/WtssPipeLineIndelIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/CommentFile.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PsqlIndelInsert.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Library.class" />
+			
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+	
+
+	<!-- =========================== importSNPAnnotations =============================== -->
+
+	<target name="importSNPAnnotations" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${importSNPAnnotations}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.importSNPAnnotations" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${importSNPAnnotations}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/importSNPAnnotations.class" />
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/Constants.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />	
+			<fileset dir="${classes}" includes="src/lib/Utilities.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQL_Location_insert.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/LocationIterators/CSVLocationIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/LocationIterators/dbsnp129LocationIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/LocationIterators/VCFForDbsnpIterator.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/objects/Location.class" />
+			
+	
+			<!--    #tree: as of Jan 15th, 2011
+				
+				src.lib.CommandLine;
+					src.lib.Error_handling.CommandLineProcessingException;
+					src.lib.ioInterfaces.Log_Buffer;
+				
+				src.lib.CurrentVersion;
+					src.lib.ioInterfaces.Log_Buffer;					
+				
+				src.lib.IterableIterator;	
+				
+				src.projects.VariationDatabase.libs.PSQLroutines;
+
+					src.projects.VariationDatabase.libs.PSQLutils;
+						src.lib.Error_handling.PSQLInterfaceException;
+						src.projects.VariationDatabase.libs.PSQLInterface;
+						src.lib.Error_handling.CanNotConnectException;
+						src.lib.ioInterfaces.Log_Buffer;
+					src.lib.ioInterfaces.Log_Buffer;
+					src.lib.objects.Indel;
+					src.lib.objects.SNP;
+					src.lib.objects.Variation;
+					src.projects.VariationDatabase.objects.Library;
+					src.projects.VariationDatabase.objects.Location;
+						
+				src.projects.VariationDatabase.libs.SNPsInRegion;
+					src.lib.Ensembl;
+						src.lib.ioInterfaces.Log_Buffer;
+						<requires ensj driver> 
+					src.lib.analysisTools.SNP_Analysis;
+						src.lib.analysisTools.CoreFunctions;
+						src.lib.Utilities;
+							src.lib.Error_handling.GenericProcessingException;
+							src.lib.Error_handling.UnexpectedCharacterException;
+						src.lib.ioInterfaces.Log_Buffer;
+					src.lib.ioInterfaces.FileOut;
+						src.lib.ioInterfaces.Log_Buffer;
+					src.lib.objects.SNP;
+					src.lib.objects.Tuple;
+					src.projects.VariationDatabase.objects.EnsemblMaps;
+						src.lib.Ensembl;
+							src.lib.ioInterfaces.Log_Buffer;
+							<requires ensj driver> 
+					src.projects.VariationDatabase.objects.SNPRecord;
+					src.projects.VariationDatabase.objects.TreeNode;
+				
+				src.lib.Time;
+				
+				src.projects.VariationDatabase.libs.IndelsInRegion;
+					src.lib.objects.Indel;
+					src.lib.objects.Tuple;
+					src.projects.VariationDatabase.objects.EnsemblMaps;
+						src.lib.Ensembl;
+							src.lib.ioInterfaces.Log_Buffer;
+							<requires ensj driver>
+				
+				src.projects.VariationDatabase.libs.JunctionSnps;	
+					src.lib.Ensembl;
+						src.lib.ioInterfaces.Log_Buffer;
+						<requires ensj driver> 
+					src.lib.IterableIterator;
+				
+				src.lib.ioInterfaces.FileIn;
+				
+				src.projects.VariationDatabase.Iterators.Generic_SNP_Iterator;
+					src.lib.ioInterfaces.Log_Buffer;
+					src.lib.objects.SNP;
+					src.projects.VariationDatabase.Iterators.MaqSnpIterator;
+					src.projects.VariationDatabase.Iterators.CGIIterator;
+					src.projects.VariationDatabase.Iterators.SAMSnpIterator;
+					src.projects.VariationDatabase.Iterators.AndySnpIterator;
+					src.projects.VariationDatabase.Iterators.dbSNP130Iterator;
+					src.projects.VariationDatabase.Iterators.WTSSPipelineSNPIterator;
+					src.projects.VariationDatabase.Iterators.SNVMixSNPIterator;
+					src.projects.VariationDatabase.Iterators.GFF3_SNP_Iterator;
+					src.projects.VariationDatabase.Iterators.PileupSnpIterator_Flagged;
+					src.projects.VariationDatabase.Iterators.VCFIterator;
+					src.projects.VariationDatabase.Iterators.VCFIteratorCustom;
+				
+				src.projects.VariationDatabase.libs.Concordance;
+					src.lib.ioInterfaces.Log_Buffer;
+					src.lib.objects.IndelCoordinates;
+					src.lib.objects.Tuple;
+				
+				src.projects.VariationDatabase.Iterators.GenericIndelIterator;
+					src.lib.ioInterfaces.Log_Buffer;
+					src.lib.objects.Indel;
+					src.projects.VariationDatabase.Iterators.GffIndelIterator;
+					src.projects.VariationDatabase.Iterators.WtssPipeLineIndelIterator;
+					
+				src.projects.VariationDatabase.libs.MatchedPair;
+					src.lib.ioInterfaces.Log_Buffer;
+					
+				src.projects.VariationDatabase.libs.CommentFile;
+					src.lib.ioInterfaces.FileIn;
+					src.lib.ioInterfaces.Log_Buffer;
+					
+				src.projects.VariationDatabase.libs.PSQL_SNP_insert;
+					src.lib.ioInterfaces.Log_Buffer;
+					src.lib.objects.SNP;
+					src.projects.VariationDatabase.objects.Library;
+					
+				src.projects.VariationDatabase.libs.PsqlIndelInsert;
+					src.lib.ioInterfaces.Log_Buffer;
+					src.lib.objects.Indel;
+					src.projects.VariationDatabase.objects.Library;
+					
+					
+			-->								
+			
+						
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+	<!-- =========================== getDatabaseDetails =============================== -->
+
+	<target name="getDatabaseDetails" depends="compile">
+		<delete file="${jarsToDeploy}/${vardb}/${getDatabaseDetails}" />
+		<mkdir dir="${tmp}" />
+		<tstamp>
+			<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+		</tstamp>
+		<manifest file="${tmp}/MANIFEST.MF">
+			<attribute name="Main-Class" value="src.projects.VariationDatabase.getDatabaseDetails" />
+			<attribute name="Built-By" value="Anthony P. Fejes" />
+			<attribute name="Built-Date" value="${TODAY}" />
+		</manifest>
+
+		<jar jarfile="${jarsToDeploy}/${vardb}/${getDatabaseDetails}" manifest="${tmp}/MANIFEST.MF">
+
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/getDatabaseDetails.class" />
+
+			<fileset dir="${classes}" includes="src/lib/CommandLine.class" />
+			<fileset dir="${classes}" includes="src/lib/CurrentVersion.class" />
+			<fileset dir="${classes}" includes="src/lib/IterableIterator.class" />
+
+			<fileset dir="${classes}" includes="src/lib/analysisTools/CoreFunctions.class" />
+			<fileset dir="${classes}" includes="src/lib/analysisTools/SNP_Analysis.class" />
+
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CanNotConnectException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/CommandLineProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/GenericProcessingException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/PSQLInterfaceException.class" />
+			<fileset dir="${classes}" includes="src/lib/Error_handling/UnexpectedCharacterException.class" />
+
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/Log_Buffer.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/SNP.class" />
+			<fileset dir="${classes}" includes="src/lib/objects/Tuple.class" />
+
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLInterface.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/PSQLutils.class" />
+			<fileset dir="${classes}" includes="src/projects/VariationDatabase/libs/DatabaseStats.class" />
+			<fileset dir="${classes}" includes="src/lib/ioInterfaces/FileOut.class" />
+
+			<fileset dir="${tmp}" includes="**" />
+		</jar>
+		<delete dir="${tmp}" />
+	</target>
+	
+	
+	<!-- =========================== VancouverPackage Libraries Only =============================== -->
+
+		<target name="vplibsCompile" depends="compile">
+			<delete file="${jarsToDeploy}/${vp}" />
+			<mkdir dir="${tmp}" />
+			<tstamp>
+				<format property="TODAY" pattern="yyyy-MM-dd HH:mm:ss" />
+			</tstamp>
+
+		<jar jarfile="${jarsToDeploy}/${vplibs}/${vplibsJar}" >
+			<zipfileset src="lib/ensj-39.2.jar" />
+			<zipfileset src="lib/sam-1.42.jar" />
+			<zipfileset src="lib/mysql-connector-java-5.1.6-bin.jar" />
+			<zipfileset src="lib/postgresql-9.0-801.jdbc4.jar" />
+				<fileset dir="${classes}" includes="src/*.class" />
+				<fileset dir="${classes}" includes="src/*/*.class" />
+				<fileset dir="${classes}" includes="src/*/*/*.class" />
+				<fileset dir="${classes}" includes="src/*/*/*/*.class" />
+				<fileset dir="${classes}" includes="src/*/*/*/*/*.class" />
+
+
+				<fileset dir="${tmp}" includes="**" />
+			</jar>
+			<delete dir="${tmp}" />
+		</target>	
+		
+
+</project>

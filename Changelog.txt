@@ -1,0 +1,1676 @@
+4.0.15 - August 18, 2010
+
+ * Bugfix: replace & -> && in do_filtering
+ * Bugfix: replace chromosome M with MT in PrintSNV
+ * Bugfix: iscoding requires list of overlapping exons, not a full list of all exons.
+ * replace arraylist with HashSet in TreeNode object for several orders of magnitude better performance.
+ * Upgrading GFF Indel Iterator to use Java 5 syntax.
+ * Adding Summary report to Get all Snps filter Normals
+ * Adding Summary report to Get all cancer snps percent diff.
+ * Correct error handling for Test_annotation utility
+ * added utilities to import junctions to the transcriptdb database
+ * added utilities to query junction read supports from existing libraries.
+ * Cleaning up code for a new Junction Database.
+ * Set SVN Keywords on Transcript DB code.
+ * Updating LB.Version information for a lot of files.
+ * Enabling database name to be specified, so that the config file can hold information for more than one db. (Transcript db)
+ * Moving FDR libraries from Findpeaks to src.lib.fdr for use with other libraries (eg, transcript db)
+ * Update build.xml to use FDR new location for FindPeaks
+ * Move Peak Pair Index to src lib objects for use in other non-findpeaks code, eg transcript db.
+ * Update build.xml for new location of PeakPairIdx.
+ * Correct printout name of BowtieToBedFormat
+ * New Code for doing Comparisons between two junction sets of transcriptome assemblies.  Requested by Inanc Birol
+ * Removing hard coded variables for ReportParser - now works with just samples (no controls) as well as with (control, control genome and sample genome).
+ * BugFix: Hyperbolic Compare used incorrect equation for drawing curves. 
+ * Hyperbolic Compare can now use both compare and control methods. (Not implemented in FindPeaks)
+ * Apply Compare now accepts data in the form of a peakPairIdx array - can be used by modules other than Findpeaks
+ * RegionWriter now uses updated locations for PeakPairIdx object
+ * Update FindPeaks to use new ApplyCompare methods for Hyperbolic Compare
+ * Many changes to SNPS in region for producing summary files, as well as custom code.
+ * TreeNode now implements iterator(), replacing get_values().
+ * Bugfix for SNPS in region: only add a limit to query if limit is > 1.
+ * SNps in region now handles junction snps more gracefully.
+ * FileIn now works on gzipped files, if file ends in .gz
+ * Transcript Bias Analysis can now work in two modes - the regular mode that generates files that can be used for making graphs, and the "summary mode" requested by Gordon Robertson for a paper in developement.
+ * New function for getting snps with no annotations - used for Report parser, for junction site snvs
+ * Added code for Splice Site Mutations.
+ * Updateing PSQL file for Variation database and Transcript database.
+ * Bugfix: IndelConcordance now points to correct database. (String was missing.)
+ * Putting coverage statistics into Indel Object
+ * Bugfix: compareTo function for Indel was not written by contributor.
+ * Rewrote the PSQL Indel Insert to make more sense.
+ * Update Strings for usage in IndelParser.
+ * Adding wtsspipeline iterator to the generic indel iterator.
+ * updated Schema to include new fields for recordig coverage data for indels in the database.
+ * Update PSQL Indel Insert to include coverage information for indels in the observation table.
+ * Bugfix: Indel Iterator not returning indel objects.
+ * Bugfix: correction to coding method resulted in incorrect variable being used, adding indels to insertion list instead of deletion.
+ * Move QC_known_SNP_ratio to ConcordanceSNP for clearer naming.
+ * Bugfix: Dbsnp129IndelLocationIterator did not check for spurrious "chr" prefixes before inserting chromosome names in to the database.  This fix prevents duplication of indels from occuring.
+ * Fix code for repairing incorrect chromosome names for indels.
+ * Upgrades to PSQLRoutines code that checks for multiple aligners. - now handles indel tables as well.
+ * Concordance Code now exists for handling indel exact matches to dbsnp annotations using the project framework.
+ * committing changes in progres for IndelConcordance - However, this library will be deprecated in favour of using a harmonized "Concordance" library.
+ * New ConcordanceIndel class for running Concordance Analysis.
+ * Delete IndelConcordance library - deprecated in favour of unified Concordance library.
+ * Override function for ConcordaneDelete, preparing for Window size functionality.
+ * Updated Concordance Code for both SNPs and Indels
+ * Remove Strand from Annotation tables - should not be required.
+ * Remove old concordance library in favour of new ConcordanceSNP class.
+ * Upgrade DeleteLibrary to handle indels.
+ * Upgrade: ConcordanceSNP now takes advantage of more optimized aligner_id query.
+ * New routine in PSQLroutines for more optimized access of aligner ids.
+ * bugfix: insertion elements are reported as single base positions only, not spanning two bases, which would indicate ambiguity.
+ * First Commit of IndelsInRegion, analogous to the SNPsInRegion library.
+ * Rename SNPs_in_region to SNPsInRegion to conform to java standards
+ * Bugfix: Insertion of indels was failing to insert any observations where an existing indel location/sequence record was present.
+ * Bugfix: Indel Object must check sequence when doing a compareTo.
+ * IndelsInRegion split into multiple libraries to better group the functionality for easier maintainability.
+ * Modifying Schema so that indices are all placed together (not in drop tables section), and grouped according to table of operation.
+ * Implemented the window based concordance for indels
+ * Added the window parameter to the conrodance methods.
+ * Upgrading Concordance and Concordance Indel to conform to project standards
+ * re-implemented the window based concordance directly with SQL queries
+ * Modify ConcordanceIndel to not build a separate (non-static) ConcordanceIndel object.
+ * Add id field to indel, propagate through to dbsnp129Indel Iterator
+ * Bugfix: IndelsByID assiging preparedstatement to wrong variable name.
+ * IndelsInRegion: enhancement feature to allow only those indels of interest to be returned that are found within the library set of interest.
+ * Bug fixed. The indelSeq must be checked for being null before do a compareTo. 
+ * Bugfix: indel compareTo incorrectly returns 0 when either is null.  Must correctly sort insertions from deletions to handle all possible cases.
+ * Bugfix: last bugfix to indel forgot to handle cases where both sequences were null (ie deletions), which would be equal.
+ * More indices for Variations Database - schema.txt
+ * Updated Version of DeleteLibrary
+ * Update Usage information in Delete Library.
+ * Updated SNPs In Region for queries across an entire chromosome
+ * Update Indels in Region for queries across entire chromosomes
+ * New utility for generating an "experimental record" of all mutations in for a library in the database.
+ * New Library for finding Junction SNPs based on Ensembl exons.
+ * Faster version of Get_exons for Snp_analysis. provides ~8x speedup.
+ * Conversion of all chromosome exon lists to arrays for use with faster snp parsing.  Should propagate significant performance gains throughout package for all snp analysis.
+ * Bugfix: handle empty Exon lists gracefully - eg, MT chromosome.
+ * Modify Lower Bound Binary search to ensure we always get the lower bound.
+ * Confirmed working, exon overlap rewrite
+ * Bugfix: MapviewMAQ iterator always returns null - fixing to correctly return records.
+ * re-implemented the window based concordance by imporiting the library and dbsnp indels in the program and comparing them
+ * Created an object to store the indel coordinates to be processed in the porgram.
+ * Snps In Region modified so that it no longer does the printing - instead, it now returns arrays of results, which can be printed by the calling class.  - Better Modularization
+ * Separate out functions that should not be merged in SNPs in Region
+ * More Prepared Statements in Snps in region
+ * Most functions now produce both full output as well as a summary output.
+ * Replace all string a.compareTO(b) == 0  with a.equals(b) (Concordance)
+ * used the star/end field in the GFF file for the indel position instead of allele-call-pos.
+ * set the indel and ref coverage properly.
+ * Removing unused variable in Special Case SNPs In Junctions file
+ * Update Javadoc in Special Case Siblibngs class, and convert to new form of SNPs In Region library.
+ * adding Indel_Analysis to mirror SNP Analysis.
+ * Bugfix: Indel lists must be sorted to use algorithm selected.
+ * New compHet parameter for use in identifying genes with complex heterozygosity.
+ * New Code for complex heterozygosity analysis.
+ * Bugfixes for CompHet mode of ReportParsers
+ * New function wrapAnnotationIndel, to provide gene names for which indels overlap.
+ * Annotation function in Indels In Region now has option of coding only  or all indels being returned.
+ * Make a library out of the Time functions.
+ * Experimental Record now uses Time lib
+ * New Summary format for Experimental Record
+ * Bugfix: incorrect operator in getting indel exons.
+ * add header for indel files in experimental record
+ * Added a new optional parameter indel_caller. If specified the concordance of the observations that was called by the specified indel caller is calculated.
+ * Modified the PSQLroutine to accommodate the addition of indel_caller option.
+ * Bugfix: Test_annotation_cnc_ratio was getting the max snp id from the wrong table.
+ * Remove unused import for Test Annotation CNC Ratio
+ * Bugfix: when using multiple read lengths, it's possible for reads to incorrectly indicate that the peak is done, when subsequent further and shorter reads will overlap the previous peak. (FindPeaks)
+ * Bugfix: when using multiple read lengths, it's possible for reads to incorrectly indicate that the peak is done, when subsequent further and shorter reads will overlap the previous peak. - mirror for Peak Data Set Child (FindPeaks - saturation)
+ * new summary header object in SNPs in Region (database)
+ * Fix typo in SQL in Indels in Region (Variation Database)
+ * Bugfix: the start and end region for the indels were not set properly.
+ * Escapte Enerjy warning for JunctionSnps library
+ * Updating formatting in PeakDataSetParent for comments (FindPeaks)
+ * Indel - modifications to .toString function and new Header function.
+ * Update SVN keywords for new files
+
+
+4.0.14 - July 16, 2010
+
+ * Use more modular structure of SNPs_in_region in Get_all_SNPs_Filter_Normals
+ * Fix warning on variations on READAHEAD_WINDOW. Variable name changed to READAHEAD_WINDOW_PARAM (Findpeaks - Parameters)
+ * Bugfix to the last bugfix - now correctly allowing extensions smaller than the original read size. (FindPeaks - PeakDataSetParent)
+ * Bugfix: Output lables were misleading for QC_matched_Pair (SNP_Database - QC_matched_Pair)
+ * Bugfix: formatting for output (SNP_Database - QC_matched_Pair)
+ * Convert minimum acceptatble alignmant for shift to a constant: 0.8 (Analysis Tools - Process Exons)
+ * Make get_library_id publid (SNP Database - SNPs in region)
+ * Refactor get library id (SNP database - snps in region)
+ * first commit of Special Cast Siblings for Snp database.  Custom query - but contains bugs.
+ * First commit of special Queries library for unique code queries.
+ * Bugfix in siblings homozygous query - duplicate order by in sql statement (SNP database - Special Queries)
+ * Initial Commit of Get SNPs by id.
+ * Modify snps_in_region to provide less information for specific project.
+ * snps by Id is now ns-snv by id, reflecting it's current use.
+ * new FileIn utility
+ * Get_Snps_byid now uses new FileIn utility
+ * trim values as they're being used from FileIn (Snp database - Get Snps by id)
+ * bugfixing on get snps by id.
+ * split using a pipe must be escaped, otherwise it splits strings into individual characters.
+ * Drop unneccessary requirement for -conf flag for QC_known_SNP_ratio
+ * QC_known SNP ratio now accepts one or more libraries at a time.
+ * Bugfix: after changing library to a string[], must change locations that print it out as well (snp database - qc known snp ratio)
+ * New flag for get all cancer snps and get cancer snps by library : -drop_normals. Allows user to drop or retain snps where found in one or more normal library.
+ * get snps by id now accept files OR snpids on the command line.
+ * Bugfix: Get snps by id displays incorrect parameter - underlying code is correct.
+ * Current version now returns version as a static procedure
+ * WigwriterBuffered now displays FindPeaks version in the file header.
+ * update to wigfile header to include the word "file"
+ * Bugfix: if final codon in transcript is not 3 bases long, the final codon will be returned as 'X'.  Now skip final base if it's an X. Bug found by Erin Pleasance. (analysis tools - Process Exons.)  
+ * update SNP_analysis code - now includes transcriptome analysis structure - gets transcripts as well as exons. (analysis tools - SNP_analysys)
+ * SNP parsing should now give more information about trancripts (eg, UTR information)
+ * Get all cancer snps now accepts different min_obs values for cancer and normals. (Snp Databse - Get all cancer Snps)
+ * Refactor out snp_headers for writing out snp information to file (snp database - snps in region)
+ * Less verbose information dumpted to screen, includding silencing debugging info (snp database - snps in region)
+ * is coding now marks and skips 5' and 3' utr snps, so as to annotate them better, and skip over processing changes in coding sequences. (analysis tools - snp analysis)
+ * Concordance library simplified - only one concordance routine left, to reduce duplication. (snp database - libs - concordance)
+ * Correct file header to clarify which file must be supplied. (SNP database - psql snp insert)
+ * clarify correct file required for psqlroutines is psql_file, not const_file  (snp db - psqlroutines)
+ * new function get_library_ids, separated from concordance (snp db - psqlroutines)
+ * new function get_aligner_details, for display when aligner id is used. (snp db - psqlroutines)
+ * new functions for selecting library or aligner when multiple are available for the same sample.  separated from concordance (snp db - psqlroutines)
+ * update for use with new Concordance functions  (snp db - qc_known snp ratio)
+ * Bugfix: FileIn was reading two lines at a time, and halting if the file had an even number of lines (Bug found by Richard Varhol.)
+ * Better error handling if library name not recognized (snp database - psqlroutnies)
+ * deprecate process_exons, as better code is being set up (libraries - process exons)
+ * remove trailing X's from proteins (libraries - process exons)
+ * Better handling for unexpected characters in protein sequences (libraries - snp analysis) (utilities -core functions)
+ * Migrating fixes to protein functions over to common core for processing exons  (analysistools)  Deprecating Processing of exons through old methods to reduce code duplication.
+ * deprecating evalueate_snps - use database instead.
+ * Bugfix: Copied code from Process Exons uses different variables with similar names. (analysisTools)
+ * Bugfix: Must remove all X's from ensembl peptides, as they may start with one, if the first codon is incomplete. (analysisTools - SNP Analysis.)
+ * New utility for repairing snps created which include non-canonical observations.
+ * Bugfix: CSV location iterator was allowing non-canonical snp calls into the database - now forcing a subtraction to solve this problem. 
+ * Increasing batch size to 1M for delete library. (snp database)
+ * Bugfix: workaround to ensure data integrety for flags in GFF3 snp iterator (snp database - iterators)
+ * New script for fixing non-cannonical reads, where there is no existing snp. - mainly focuses on annotations, rather than observations. (snp database - util)
+ * modify batch size to 1M for snp_in region to improve speed and performance.  (snp database - libs)
+ * When running Get SNPs by name, now clearly specify accession information for each gene.
+ * Snp parser now more verbose about how many batches have been committed to the database. (snp database - snp parser)
+ * Bugfix: delete library was missing first and last rows of each batch size.  Bug fixed by correcting > and < to >= and <= (Bug found by An He.)
+ * process exons will now run on eland/maq/sam/bam and halt on aligner type slider.
+ * Bugfix: printing out amino acid changes for 'shifted proteins' was incorrectly providing ns lines for correctly shifted AND matching amino acids. (bug identified by Yvonne Li)
+ * adding type Bam to acceptable aligner types.
+ * new utility for doing complex paired matched normal studies.
+ * Change list of what gets printed out for matched normal studies.(snp database - libs)
+ * Addning Sam-1.19 library, to replace sam-1.12 library.
+ * removing Sam-1.12 library - deprecating in favour of sam 1.19
+ * Build.xml now includes framework for SNP database units
+ * FileIn now functions for null separators -eg, read in line by line without splitting.
+ * New Comment File reading utility.
+ * Update fileIn class - now has a close() function, and more modular construction
+ * Retrieving library info gets keywords.
+ * AlignmentScrape now supports Keywords.
+ * SNP_Parser now supports keyword insertion from commentfile. (snpdatabase)
+ * Gets SNPS subtract normals now also provides transcriptome information, when available.
+ * Gets SNPS subtract normals now also provides transcriptome information, when available, part 2 - library modifications.
+ * New function for deleting duplicate observations in the database.
+ * Bugfix: missing command line error handling exception library (reported by Denil Wickrama)
+ * Bugfix: missing can not connect error handling exception library (reported by Denil Wickrama)
+ * Bugfix: missing "does not match" exception error handling library (reported by Denil Wickrama)
+ * Bugfix: missing "overflow" exception error handling library (reported by Denil Wickrama)
+ * Bugfix: missing Log_Buffer library (reported by Denil Wickrama)
+ * Fix_delete_duplicate_obs now handles library names with multiple libraries. (snp database - util)
+ * Updates to DeleteLibrary to handle multiple instances of libraries with the same name. (snp database - util)
+ * bugfix: close object psqlr at end of application fix deleted duplicate obj (Snp database - util)
+ * add aligner id into NS snp reporting
+ * Bugfix: Allow keywords to be blank, if no comment file is provided.
+ * Updates to schema.txt
+ * Changes to applications, following updates to schema to use boolean type for new field cell line (snp-database)
+ * Bugfix: unnecesary warning flag on "cell_line" for SNP_Parser
+ * Update usage information for get_SNP_by_id (Snp database)
+ * Script for import of library details from a lims system, via text file.  Further upgrades required to import directly from lims db. (SNP Database - utils)
+ * Bugfix: incorrect result set querried (snp database - snps in region)
+ * New Script Migrate Library Details - Part 1 of set of scripts for importing details from LIMS. (snp database - util)
+ * Feature Enhancement by request:  ConvertToAce now supports bam/sam
+ * Allow generic alignread iterator to handle "sam" and "bam" strings, not just "sam"
+ * Make convertToAce ignore cases for aligner type.
+ * Significant cleanup to Genomic Alignment Analysis: adding in ability to work with a bed file-like probe set, clean up of repeated code, etc. (transcriptome analysis)
+ * Use Static implementation of function ps_close in snps in region (snp database - libs)
+ * Silence stack trace prints for c and N's when checking if it is a valid base (Utilities)
+ * Upgrade current version to 4.0.14 to coming tag.
+ * Update chromosome code for better mismatch handling (lower constants), update javadoc and better handling of "n" or "N" in sequences (chromosome object)
+ * Delete deprecated code for Slider SNPs.
+ * Log_Buffer now has a mechanism for suppressing warnings. 
+ * update usage() for Custom Analysis 3 (SNP database)
+ * Bugfix: add ensemble information back to get snps in region. (snp database)
+ * Get Snps subtract normals now has a -drop normals option, to drop all samples where found in normals. (snp database)
+ * faster method for dropping snps in regions using accellerated (but limited) drop normals command. (snp database - libs)
+ * Make ps_get_count a public function in psqlutils. (snp database - libs)
+ * Upgrades to Genomic Alignment Analysis, including "silent mode" to suppress warnings, ability to handle more sam-related file types, more verbose/graceful failures for probe chromosomes without data, more verbose explanations of what is going on code at run time.
+ * Bugfix: snp_ids are being displayed on the screen, but not in the header of the file (SNP database - snps_in_region)
+ * Add new file type SAM_IGNORE_DELETION, to facilitate handling of sam file reads with deletion, replacing sam-filter (Libraries - constants) (Contributed by alireza Khodabakhshi)
+ * Replace ignore deletions for sam files in generic alignread iterator and sam iterator (libraries - iterators) (Contributed by alireza Khodabakhshi)
+ * replace sam filter mode with ignore deletion mode in parameters (Findpeaks) (Contributed by alireza Khodabakhshi)
+ * added del_len attribute to the AlignedRead that stores the number of deleted bases in reads.
+ * added a new constructor to handle objects with del_len attribute.
+ * added mergeRead method that concatenate a read to the current read. (Contributer: Alireza Khodabakhshi)
+ * Bug fixed: removed del_loc
+ * Clean up of SAM iterator patch for deleted reads to conform to sun java standards. (Formatting only)
+ * Update javadoc in AlignRead, and cause MergeRead to throw exception, rather than handling it too far down the stack. 
+ * modify formatting of documentation provided in SamIterator patch for reads with deletes to conform to sun java standards.
+ * Expand SNPS in region to provide more information about cell lines in which snps are identified.
+ * modify formatting of AlignedRead to conform to sun java standards.
+ * modify formatting of documentation provided in Constants patch for reads with deletes to conform to sun java standards.
+ * New PileupSNPIteragor (Flagged) for reading in pileup files, but forcing them to be flagged with quality = -1.
+ * Enable new format "pileup_flagged" in SNP_iterator
+ * Further deprecation of evaluate_snps
+ * Upgrading Base to include a "toString() object, as well as an upgraded compare object. (SNP Database - objects)
+ * Fixed a typo/bug in the SQL query.
+ * Upgrade from Sam 1.19 to Sam 1.22
+ * Upgrade from Sam 1.19 to Sam 1.22 (build.xml)
+ * Adding in two new indexes for the Varation Database on Observations table.
+ * New Routines to better handle drop_normals flags more efficiently. (SNP database, snps in region)
+ * Cleaning up Todo's, after implementing drop normals code, and adding an escape for the Enerjy warning for too many functions. (SNP Database - snps in region)
+ * Bugfix: if transcripts is null, ie, not supplied, do not try to initialize arrays for transcript ids. (SNP database - snps in region)
+ * Modify SNPs_in_region to quality  >= 0 (potential bugfix to problem identified by Erin Pleasance)
+ * Bugfix: SNVMixSNPIterator defaults quality of snp to -1.  Now set to 0, so that new datasets aren't immediately filtered. (correcting field set.)
+ * Bugfix: WTSSPipelineSNPIterator defaults quality of snp to -1.  Now set to 0, so that new datasets aren't immediately filtered. 
+ * Add an extra index for faster SNP addition to database (SNP Database - psql snp insert)
+ * Add overridden toString() method to SNP object;
+ * Completely updated method for inserting libraries, using PreparedStatements, batch updates and transactions - no longer using temporary tables.  Will need performance testing. (Snp database)
+ * Bugfix: correctly destroy ensembl object in get snps in region. (SNP database)
+ * Add Identify Overlaps code to repository. (SNP database)
+ * Special Case Siblings upgraded to provide 2 modes for complex heterozygous mutations.
+ * New flag "override_quality", in get snps subtract normals (SNP database)
+ * New flag "override_quality", in get snps by library normals (SNP database)
+ * New flag "override_quality", in get all cancer snps (SNP database)
+ * Minor fix to Fix non canonical annotations 2 - move to static implementation of ps_get_count() (SNP database)
+ * two new SpecialQueries - one for siblings/hetrozygous model, one for COPD project. (SNP Database)
+ * Upgrades to SNPs in region: New prepared statement for getting library, Move to chromosome now only downloads transcript informaion when required (dramatic improvement in speed), Replace use of Base object with SNV object for forwards compatibility with other modules, new prepared statements for other common functions, improvements to javadoc, use of "drop_negative" flags, new do_filtering() routine, code for getting snvs common to two datasets. (SNP database)
+ * SNP Analysis now provides a boolean option on move_to_chromosome(), such that transcript descriptions are only downloaded when necessary - gives a significant speed up to retrieving ensembl records. (Core libraries)
+ * Remove unused libraries from Special Queries (SNp database - libs)
+ * refer to snps_in_region in static manner, as required (snp database - get all snps filter normals)
+ * Formatting changes (snp database - identify overlaps)
+ * refer to snps_in_region in static manner, as required (snp database - special case, siblings)
+ * Restored the sam-filter mode that skips reads with indels
+ * Custom Analysis three upgraded to work with updated version of Move To Chromosome (part of earlier upgrade work, accidentally overlooked in commit.) (Snp database)
+ * Drop Normals switched to int - allowing users to select how many normals are acceptable.
+ * Bugfix: broken filter on drop normals (bug found by Katayoon Kasaian)
+ * New TreeNode object for complex snp overlap code. (snp database)
+ * rewritten code for get_common_snps, as well as new code for identify overlaps.  
+ * Changes to Chromosome object for accepting/rejecting reads with errors.
+ * information on drop tables added to schema
+ * Bugfix: PSQL_SNP_insert now properly uses char to set char parameters in inserting new snps.
+ * Clean up of Genomic Alignment Analysis to accept all forms of "sam" iterators - further to Alireza's work with sam iterator. (Transcriptome analysis)
+ * Clean up of Genomic Alignment Analysis to accept all forms of "sam" iterators - further to Alireza's work with sam iterator - min_base_quality flag. (Transcriptome analysis)
+ * Bugfix: SNP insert using new method requires conversion of String "position" to integer value.  Revert PSQLutils to use correct string parsing method.  Keyword "Values" missing from sql statement on insert snp. (SNP database - libs)
+ * Bugfix: Keyword "Values" missing from sql statement on insert observation. (SNP database - libs)
+ * Bugfix: correct typo in inserting new snp rows.
+ * more expressive information upon completion of table lock operations.
+ * Add skeleton SVG graphics library. (lib - Graphics)
+ * Expand Genomic Alignment Analysis to use any of the forms of sam-iterator 
+ * Use new parameter for wig headers, requested by Gordon Robertson (FindPeaks - Compare)
+ * New options for making wig headers optional, requested by Gordon Robertson.  (FindPeaks - Parameters)
+ * Fix typo in FindPeaks Parameter - no changes to operation.
+ * Continuting work on the Scalable Vector Graphics Writer layer - a simple method of generating images from Java.
+ * Fixing typographical error in schema.txt (Snp database)
+ * New version of get_exon when exons are supplied
+ * Upgrades to get_snps to use persistent prepared statements for speed improvement
+ * Upgrades to get_snps for multipurpose use with library sets
+ * When line ht is lower than zero (after log transform), round up to zero. (ReportParsers)
+ * SVG writer updated to allow float x positions.
+ * Updates to schema for insertions and deletions model. (Variations Database)
+ * Upgrades to SVGWriter for Text anchoring, blending and rotating features
+ * New TwoWayVenn diagram creator - makes an SVG graphic (exportable to PNG) that uses blend multiply SVG to create publication quality Venn Diagrams.
+ * Clean up of Venn (constants) and new ability to specify RGB colours of diagrams.
+ * Major work on ReportParsers for Ductal carcinoma data set - work towards generalization for any data set, as well as clearer output and now skipping genes with no data
+ * Allow input from bed file format from Get Snps in Region.
+ * Added new functionality for Transcript_bias, allowing a summary of all transcripts to be compiled.
+ * New mechanism for rotating objects in SVGwriter
+ * Bugfix for AlignedRead - throw error is mismatches is less than zero, not just -1.
+ * Replace occupancy() with get_occupancy() to better conform to project naming conventions. (Chromosome object)
+ * Use updated function get_occupancy() instead of occupancy() in maqutilities
+ * Fix compile error in ReportParsers
+ * Clarify readahead_window_size variable name to reduce confusion with compare -window_size. (FindPeaks)
+ * Add get_count_db_libs() to SNPS_in_region (SNP Database)
+ * More cleaning of ReportParsers, creating constants for constant fixed values.
+ * IndelAnnotationsImport added. This is the main class that imports dpsnp annotations in the database.
+ * IndelParser added. This is the main class that imports indels (currently in gff format only) in the database.
+ * schema.txt modified to include the required indel tables and indices.
+ * GenericIndelIterator added. It lets you choose the right iterator for the format of the input indel file.
+ * GffIndelIterator added. It parses the gff indel file format.
+ * IndelIterator added.
+ * Dbsnp129IndelLocationIterator added. It parses the dbsnp 130 flat file format.
+ * Method create_and_import_indel_locations is added to PSQLroutines class.
+ * PsqlIndelInsert added. It inserts the library indels into the database.
+ * PsqlIndelLocationInsert added. It inserts the dbsnp indels into the database.
+ * drop table commands were commented
+ * CSVIndelLocationIterator was removed.
+ * Bugfix: Overlap identifier failed to catch overlaps where one set fell entirely within the other. (FindPeaks - Compare Mode)
+ * Fixing formatting of functions in dbsnp129IndelLocationIterators
+ * Fixing more formatting of functions in IndelAnnotationImport (Snp Database -indelx)
+ * adding Migrate_Library_details_2()  function to class.
+ * adding Migrate_Library_details()  function to class.
+ * Upgrade code such that exon lists are only acquired once, regardless of the order in which variants are provided.
+ * Setting SVN:Keywords on all files
+ * Changing Saturation values for more sub-sampling. (FindPeaks)
+ * Bugfix in highest_point, incorrectly calculating the highest point in non-paired peaks for compare (FindPeaks)
+ * More work on ReportParsers cleanup
+	
+
+
+
+4.0.13 - Apr 14, 2010
+
+ * Comment out SortedLinkedList Main(), legacy testing code.
+ * Removed unused imports in SNP_Query
+ * Remove unused import in PSQLInterface 
+ * Update .classpath to use sam 1.12
+ * Fix Enerjy warnings in ConvertToAce, CoverageAnalysis, FP Compare, SNPAnalysis, AlignSlice and SNP database Custom Analyses.
+ * update library object to include platform.
+ * update javadoc for Library class
+ * Updating Library and methods to use platform_id in library table.
+ * Update AlignmentScrape to include platform.
+ * Clean up to input code segments
+ * Platform_id now used correctly throughout classes
+ * Updated Schema includes platform_id
+ * Use IterableIterator to convert while(.next) to new style for loops.
+ * add iterable iterator to build for convertToAce 
+ * formatting change to custom analysls2
+ * More verbose analysis in custom snp db.
+ * Bugfix: removing release_notes.txt from jars directory.  This file should be replaced on "ant buildall" command, and should not have been checked in.
+ * Modifications to CustomAnalysis2.
+ * Added a new function to incorportate known SelenoCysteins in amino acid sequences before comparisons
+ * New function for comparing two peptide strings, and a function for generating lines similar to psnp, without writing directly to file
+ * Renaming functions for consistency
+ * Updates to function names, change to output format in Custom_Analysis2
+ * adding in new SNP_analysis library.  Functions for analysis of SNPs.
+ * Strip "chr" from chromosome name when calling ensembl location.
+ * Update Custom Analysis 3 to use new SNP_analysis interface (no Ensembl object required.)
+ * Hide field that is currently unused in WigWriterBuffered
+ * Removing Matrix class - was not used by project.
+ * Escape Enerjy warning in VCFIterator
+ * Mainly formatting changes to CustomAnalysis3
+ * Significant fixes to SNP_Analysis  - now working.
+ * Bugfix: incorporate U's had an infinite loop while looking for U's to transfer.
+ * Fixes to Utilities - no longer stalls on U's.
+ * Fileout for Custom Analysis 3
+ * GFF3 snp iterator.  Missing key information on how to interpret a dicolor encoding, however.  Will not function until this information is provided.
+ * update javadoc for SNP class
+ * Remove unnecessary prints  and debug statements from is_coding()
+ * append "ns:  " string to non synonymous lines to match "syn: " string on synonymous.
+ * Enable GFF3 snp iterator in Generic_snp_iterator
+ * Custom Analysis 3 now uses an -output path, and breaks up files the same way as they were input.  
+ * Bugfix: missing LB.close() in Custom Analysis 3
+ * Display chromosome when retreiving exons in SNP_Analysis.
+ * GFF Iterator now operates - assumes that "genotype" IUB code is never more complex than 2 bases, and one MUST be the reference.
+ * Bugfix: only convert IUB codes for genotype field if not already a base.
+ * Custom_Analysis3 up now writes more files..
+ * Custom_Analysis 2 - work from home
+ * GFF3 iterator now counts and ignores errors caused by ambiguity in the GFF3 file. Net result is to skip reads for which it can not be distinguished which base is the change in the SNP.
+ * Remove unused libraries, formatting change.
+ * First pass of first QC query.
+ * Bugfix: missing LB.close in QC_known_SNP_ratio
+ * Clean up output for QC_known_SNP_ratio
+ * First commit of Get_SNPs_in_region
+ * Modularizing Get_SNPs_in_region for use in gene finding.
+ * remove unused imports from get_Snps in region.
+ * Changing names of operations on Gene/Transcript/Exon adaptors in Ensembl class to better reflect what they do.
+ * Propagating further name changes for adaptor functions (FindFeatures)
+ * Propagating further name changes for adaptor functions (Maq utilities)
+ * Drop unused requirement for Ensembl class from Custom Analysis 2.
+ * Propagating further name changes for adaptor functions (transcriptome analysis)
+ * First commit of SNPs by name retrieval
+ * Adding in simple drawing/GUI utilities - may be useful later.
+ * Removing Multivariate: no longer compiles after removing Matrix type.
+ * Snps_in_region now accepts a mininum observation paramter
+ * Get routines use min_obs flag
+ * cleaner output (no "blank" records) for snps_in_region when min obs. is below threshold for all records.
+ * Updating and bugfixing SNPs in region and by name, now works correctly over introns, filtering snps below threshold, and without duplicating introns (caused by nearly identical introns)
+ * remove debugging code from snps in region
+ * drop legacy code from SNP_Analysis
+ * GFF3 iterator updated to new behaviour.  Now creates two SNPs instead of one, both with the same property.  BLEH!
+ * bugfix: init was for a zero length array.
+ * Bugfix: gff3 iterator (An He)
+ * remove unused import.
+ * Add min_percent as a property of calling SNPs from the database.  Seems required.
+ * More work on min_percent
+ * Bugfix: Casting error in min_percentage
+ * More min_percent changes - should have been included in last commit.
+ * Bugfix: wrong flag indicated in usage();
+ * SNP Iterators now strip leading "chr" from chromosome names.
+ * New library for concordance - moves out function from QC_known_SNP_ratio
+ * Clean up Concordance library.
+ * QC_Known_SNP_ratio now accepts "all" as a parameter to -library
+ * Better output format for Concordance -library all (includes platform)
+ * Concordance now also runs by library id
+ * Debugging commit - String index out of bounds in cancer snp query.
+ * Allow multiple files to be processed from bowtie.
+ * Get_SNPs_by_library first commit 
+ * expanded SNPs_in_region to hande by library name
+ * modified Get_all_cancer_SNPs to pass null to expanded SNPs_in_region.
+ * Comment for enerjy warning.
+ * Bugfix: incorrect variable assigned in Get_SNPs_by_library
+ * spacing changes only
+ * Removing unused imports Get all Cancer SNPs
+ * Changing Get_SNPs_by_library to Get_cancer_SNPs_by_library to better reflect what the code accomplishes.
+ * Rename Scale_scores in ElandExtIterator to make it explicit that scores are now scaled by 64.
+ * Bugfix: Correctly re-scale the output of the quality string for output of ElandExt format.
+ * Clean up usage for annotations import.
+ * Removed unused warning suppression
+ * Deleting ThousandGenomeParse - this custom script has been replaced with others that are more useful.
+ * Checking in one-off utilities that were required for database repair.  May be useful later, or as templates for further work.
+ * Bugfix: Incorrect order of conditions in if/else. Get all cancer snps.
+ * Bugfix: Incorrect order of conditions in if/else. Get all cancer snps.
+ * Bugfix: missing quotes on SNPs_in_region
+ * Bugfix: needed to pass library id, instead of name. Workaround in place.
+ * Bugfix: last patch created other problems. Second attempt to fix get library id issues.
+ * Snps In Region now has dependency on PSQLutils, and now has abiltity to collect annotations.  
+ * New "Base" Object - for coordinates
+ * Add in Annotations - now supported for all cancer snp queries.
+ * Update classpath file to use relative paths
+ * Allow more than one library to be queried for cancer snps at a time.
+ * Added count to SNPs_in_region - may not be useful, as it is likely flushed too quickly to be noticed.
+ * change formatting for annotations in SNPs in region
+ * New dbsnp129 format Location Iterator (untested)
+ * dbsnp129 format iterator hooked up to Annotations Import (untested)
+ * Assert to suppress warnings of null iterators
+ * Bugfix: set alt base incorrect in dbsnp129 uncovered during testing.
+ * Add new index on annotation (by xlat_id)
+ * Create extra index on temporary table for insert.
+ * Changing order of fields - hopefully triggering indexing.
+ * Snps in region now does annotations for snps of interest.
+ * Allow Concordance to be selected against dbsnp versions (130/129 currently available);
+ * Now accepts chromosome names on the command line, to merging chromosome names.
+ * Remove debug lines from Fix Incorrect Chromosome Names.
+ * Remove old "FIX_incorect_chr_names.java"
+ * correct output from FIX_incorrect_chr_names2
+ * Rename FIX_incorrect_chr_names_2 to FIX_Update_Chr_Names
+ * Test code for determining the ratio of cancer/non-cancer for annotated positions in the database.
+ * Minor cleanup to Test_annotaton_cnc_ratio
+ * Clearer output for QC_known_SNP_ratio
+ * PSQLutils now has a single central handling for SQL errors
+ * PSQLutils now has passthrough for prepared statements
+ * PSQLInterface now uses CONCUR_READ_ONLY - provides a performance improvement (apx 2x?)
+ * Use better error handling for Sql errors
+ * PreparedStatements now used.
+ * Test annotations cnc ratio now uses prepared statements - 25% reduction in time.
+ * Adding new indexes for database to schema.txt
+ * changing capitalization of function name
+ * Check in smaller batches of annotations - 10,000 instead of 50,000
+ * New close function for snps in region
+ * Move to prepared statement for performance improvements
+ * New close function for prepared statements
+ * Change case for prepared statements function
+ * Bugfix: incorrect variable name used in snps in region
+ * Bugfix: missing do_next() in snps _in region
+ * SNPs in region now supports setting different minimum for cancers and for normals for "get all cancer genes" function.  
+ * Wrappers to getting all cancer genes now support new function header for different minimum observations
+ * Bugfix: get Cancer Snps missing variable remove (patch provided by Katayoon Kasaian)
+ * Wig_step_size now has a matching "span" in the wig file headers, which allows for better ucsc track viewing.
+ * rewrote Test annotatin cnc ratio for speed, memory and other optimizations
+ * delete unused import of graphing library
+ * make batch size a constant.
+ * update SNPs in region to use the faster method (prepared statements) for outer loop as well.  Should be faster and less memory intense.  As yet untested!
+ * Less output from SNPs_In_region
+ * less frequent output for snps in region
+ * bugfix: incorrect lessthan/greaterthan in snps in region
+ * first commit of Test_anotation_cnc_postprocess
+ * update SNV keywords
+ * more output for Test annotation postprocess
+ * more verbose output for postprocess
+ * print histograms of cancer normal distributions.
+ * Change bin size and frequency of output.
+ * added ratio calculations to annotation postprocess
+ * output changes 
+ * Further testing on postprocess
+ * more output info postprocess
+ * Feature Request:  Print names of control/compare files (Requested by Davide Cittaro)
+ * Require -cancer true/false flag for snp Parser.
+ * Annotations Import now requires a description of the annotation dataset.
+ * Updates to tables : Keyworks to Libraries, Descriptions to annotations, New table matched_normals
+ * New passthrough for updating descriptions in library table.
+ * code for updating annotation descriptions
+ * Code for percent difference snps_in_region code 
+ * some improvements for modularity
+ * SNV object for SNP database work.
+ * Updates to postproces of cnc scripts.
+ * update CNC ratio script to give correct answers, and to close processed statements when complete.
+ * point PSQL config to new database machine
+ * Commit Get All Cancer SNPs by Percent Diff
+ * Bugfix SNV object returning wrong variable for get_cancer_count()
+ * bugfix: drop reads that may result in a start position of zero. (Bug identified by Anna Terry)
+ * Change to previous bugfix: better solution to same issue.
+ * clean up documentation for bugfix.
+ * work in progress on indel tables.
+ * Bugfix: check length of string before using substring on it.
+ * bugfix: drop reads that may result in a start position of zero. (Bug identified by Anna Terry) - second location
+ * Committing code to delete libraries and clean up un-attached snps.  Tested on U87MG
+ * Formatting changes only
+ * print stack trace on SQL errors for easier debugging.
+ * Snps in region now sorts batches by chromosome.  Full SNP scan of database now takes only 3 hours.
+ * When temporary tables are created, they should now be marked temporary in the database.  This allows create table permissions to be restricted, but still enable fast additions.
+ * New Structural Variation (SV) Object for manipulating file types of SV data.
+ * Incomplete work on iterators for MAF file type and Structural Variation Iterator
+ * New QC module for comparing two libraries to ensure they are related.
+ * Close psql utils after operations are complete.
+ * Keyword changes.
+ * New MatchedPair comparison Library
+ * step one of move to clean up all iterators.
+ * Clean up package declarations for part 2 of move of iterators in SNP_database project
+ * delete obsolete SVIterators directory
+ * First structures for Cosmic db checks for SNPs.
+ * Better work arounds for proteins that do not start with methionines.
+ * imports of iterators updated to match new locations.
+ * Remove unused libs in QC_matched_pair
+ * Update QC_Matched_pair usage()
+ * Error handling for MatchedPair tests is no library is found with given name.
+ * committing Get_all_cancer_SNPs_with_Normals
+ * Update to SNPs_in_region to do matched normal sets
+ * Rename Get_all_cancer_SNPs_with_Normals to Get_all_SNPs_Filter_Normals
+ * Add new parameter -readhead_window.  Enforces minimum read ahead, which is required when extension lengths are shorter than the actual read length. (Bug found by Gordon Robertson.)
+
+
+
+4.0.12 - Jan 28, 2010
+
+ * Bugfix: id 2901052. correct the ArrayIndexOutOfBound Error in Landerwaterman
+ * More detail filtering report in SAMIterator
+ * Deleting object "SliderSNP", as slider is no longer supported
+ * Deleting object "SliderIterator", as slider is no longer supported
+ * Minor changes/optimizations to Chromosome Object - now interacts better with Wig writer (do not double prepend the prepend string!)
+ * update: Chromosome object now holds a name of the dataset, which is used for writing out the wigfile to avoid name collisions when uploading to UCSC.                                                                                                                              
+ * Update: All apps using the Chromosome object now pass a dataset name to the Chromosome.
+ * Turn on autoScale in wig files by default.
+ * Bugfix: Add bowtie to list of acceptable aligner parameters in FindPeaks.
+ * Upgrade: New Array Dump method for printing out the contents of the base coverage in PSNPAnalysisPipeline.
+ * Enable "Array_dump" flag for PSNPAnalysis
+ * Fix Array Dump flag output.
+ * Bugfix: Chromosome object throwing out of bounds errors, as elements were swapped in array dump
+ * Array dumps of chromsome are now printed in uncompressed form.
+ * minor cleanups to chromosome object.                          
+ * Allsnp files now print out the base coverage information
+ * Commit first pass CoverageAnalysis Tool
+ * Shrink array dump to only occupied positions.
+ * Off by one error in recently committed code for generating allsnps files.
+ * Bugfix: Patch submitted by Ryan Golhar to parse comment lines correctly.
+ * Bugfix: AlignedRead was always null in GFF reader. (Patch sent by Ryan Golhar)
+ * Updates to FileOut to hold onto the file name - making it accessible.
+ * Bugfix: For GFF files that consist of only a head, and no data, check the iterated header lines to ensure that null is not being returned - if it is, throw NoSuchElementException. (Problem identified by Ryan Golhar.)                                                           
+ * Bugfix: Patch to provide headers in the peaks files created during compares.  (Provided by Ryan Golhar.) 
+ * Some documentation added to SNP database project schema
+ * Skip lines with '*' in sam snp calls (indels) 
+ * Bugfix: Alignmentscrape not passing correct parameter to PSQL.conf init.
+ * Aligner ID no longer a part of library table - do not query on this field.
+ * Enhancement: If SNP database fails without cleaning up, further runs required a manual deletion of the temporary tables.  Now checks if exists, and then drops it if found.                                                                                                        
+ * Bugfix: incorrect meta table specified in PSQLInterface.
+ * Bugfix: bad sql in delete_if_exists.
+ * Bugfix: clean up of PSQL Interface delete_if_found(), and fix issue with capitalization of table names. (PSQL coverts to lower case.)
+ * added todo to library details.
+ * Enhancement: when parsing SNPs, do so in batches of 50,000
+ * Bugfix: snp caller name and version erroneously hardcoded in SNP_Parser
+ * "Killing" MaqSnpIterator as the maq snp format contains "bad" information.  Suggests using SAM/BAM snps instead.
+ * Formatting changes in SAMSnpIterator                                                                            
+ * Throw a stack trace if an error is thrown when non-canonical base is found.
+ * Minor code cleanup to Chromosome and new test for is_base in adding bases to chromosome.
+ * Bugfix: SAMSnpIterator was throwing warning for incorrect number of fields required - modified to 10 from 11.
+ * Missing object in Chromosome Destroy();
+ * Alignment Scrape now works in batches of 50,000 SNPs at a time.  It provides a small savings in time on the datbase, at the sacrifice of a small amount of extra time to create the batches on the Java side.                                                                      
+ * Bugfix: WTSSPipelineSNPIterator used incorrect variable post-expansion of non-canonical bases.
+ * Bugfix: Nothing returned from WTSS library Iterator.  Return was in the wrong location.
+ * Make PSQL Interface's run_query() and run_select() public - retaining a private version that does not require init checks.
+ * create new index on snp db on observations.library_id
+ * New index required on observations by snp_id
+ * work in progress on a custom Analysis.
+ * Committing Custom Analysis.
+ * First Pass SNVMixSNPIterator
+ * Add SVNMix2 to formats supported by Generic SNP Iterator
+ * Bugfix: PSQLInterface using incorrect implementation of run_query - and run_query_private contained an error - calling wrong function.
+ * Cleaning up the usage output in PSNPAnalysisPipeline
+ * Bugfix: Don't double process SNPs in Custom_Analysis2
+ * Bugfix: extra rs.next() in get_string routine (custom analysis 2)
+ * Bugfix: missing closes for resultsets in custom analysis 2       
+ * bugfix: library number incorrectly fixed to zero'th element of array
+ * Update to schema.txt - chaning the way "annotations" tables work.
+ * Breaking dbSNPimport - no longer works on the new annotation table.
+ * Adding a new Location object for SNPs... Bare minimum information - should be used for snp annotation.
+ * Massive commit for major reorganization of SNP_database libraries.
+ * Major changes again to libraries with the attempt to create annotation insertion queries. (untested)
+ * Custom Analysis 2 now running correctly, first half.
+ * rename manual_comment field to comment - problems with PSQL name transformation - dropping "_" character
+ * Bugfix: retrieving incorrect field name.
+ * Experimental change to skip first row, headers.
+ * Bugfixes for Annotations imports and Custom analyses
+ * Cleaner output for Custom SNP analysis.
+ * No longer allows duplication of entries inserted as annotations.
+ * Add SVN keyword properties to files in SNP database project
+ * Updating Version Strings for SNP_database libraries.
+ * Bugfix for alingment scrape, errors caused in conversion to using PSQL wrappers.
+ * Bugfix: incorrect conditional statement, caused by conversion to new libraries.
+ * Bugfix: buffer_ht read past end, when step-size > 1. (Bug identified by Danilo)
+ * Explicit warning that file written out is not identical to input file - eg, not in place.
+ * Explicit warning that SortFiles has come across multiple chromosomes in one file.
+ * Bugfix: PeakDataSetParent not resetting Overlap flag to false after processing overlapping reads. Results in missing 0.01% of peaks in test dataset, as flags are reset elsewhere.
+ * Bugfix: PeakDataSetParent not resetting Overlap flag to false after processing overlapping reads. (Now corrected for saturation runs as well.)
+ * Checking in sam-1.12 to replace sam-1.07
+ * move dependencies in build to reflect sam 1.12 library
+ * remove "picard" jar file from deps - it no longer exists in the picard project, as it has been replaced with many other jar files, which should not be required to use sam/bam format internally in FindPeaks.
+
+4.0.11 - Nov 19th, 2009
+
+ * Bugfix: PeakDataSetParent was not processing peaks when reader was empty
+ * Bugfix: PushBackIteratorWrapper was only keeping half of the reads that were pushed back
+
+4.0.10 - Nov 16th, 2009
+
+ * two new object SortedLinkedlist and sortedListItem to handle the buffer of aligned read around junction 
+ * Bugfix: BowtieIterator had similar bug to ElandExt Iterator, unable to parse N's in mismatch.  Correcting to pre-emptively fix this problem.                                                                                                                         
+ * Bugfix: sortedLinkedList nullcheck when insert was at the start or at the end  
+ * SAMiterator now works with SortedLinkedList
+ * Enhance the processing speed of high covered region: 
+ 	- Tested with a 15kb region covered with 14 millions reads (process time 40 mins)
+ * Switch to from Picard-1.03 to Picard-1.07
+ * Remove SmallRead class from SamIterator (useless)
+ * Update Library object for SNP_database.  now produces insert statements. instead of getting each individual object from it.
+ * Additional init cases for library object.
+ * PSQLInterface now uses Library structure and embedded SQL generator.
+ * update fields for library in schema (SNP_database)
+ * New interface to library class to perform updates.
+ * Clean up of PSQLInterface formatting and remove duplicated "library" field from function.
+ * Add SVN properties to SNP_Query class.
+ * First Checkin of code for importing An He's 1000 genome library snp calls into database.  Still missing some information, and other bits are hardcoded.                                                                                                              
+ * Update Javadoc
+ * Stripping out unused fields from ThousandGenomeParser.
+ * Must verify name and aligner match before adding to same library.
+ * Classpath file must be updated to reflect new sam and picard libraries (1.0.7)
+ * Make Library class get and set objects public for use with LibraryDetails.
+ * Update LibraryDetails to include new fields in Library Class.
+ * Updating other applications that use Library class.
+ * Eclipse autoformat SortedLinked list
+ * Bugfix: build.xml had error in picard import.
+ * Removing un-used import (Vector) in Coverage
+ * Escape Enerjy warning.
+ * Fix implicit initialization in SortedListItem
+ * Formatting change only
+
+4.0.9.2 - Nov 6th, 2009
+
+ * Bugfix: Missing WIG_STEP_SIZE_PARM in list of acceptable parameters.
+ * Bugfix: fixed parse_mismatches does not handle "N"'s in mismatch description
+ * ElandExtUtilities no longer requires Utilties class.
+
+4.0.9.1 - Nov 5th, 2009
+
+ * Bugfix: distribution trimming can not be done on dist_type 3.
+
+4.0.9 - Nov 5th, 2009
+
+ * modularize ApplyCompare into a separate MakePairs class                                                                          
+ * First commit of new Iterative control for when Linear regression based method fails                                              
+ * First Pass method for "Iterative Control"                                                                                        
+ * Escape/Fix Enerjy warnings                                                                            
+ * New compare object, replaces "pairs" stored in the ApplyCompare object.                                                          
+ * Add compare object to FindPeaks Build.
+ * Change order of libraries in build.xml
+ * Bugfix: SamIterator was not emptying the junction buffer at the end of the file when the next record was null 
+ * Replace calls to System out with Log Buffer (dbSNPImport)
+ * ApplyCompare now uses Compare Object instead of array of PeakPairIdx
+ * FindPeaks now uses Compare Object instead of array of PeakPairIdx
+ * Compare now owns the write out methods
+ * Compare object now announces itself when used first time.
+ * New Parameter "control_type", defaults to linear regression, set to "1", will use IterativeControl
+ * Compare now requires LB object on init.
+ * IterativeCompare now uses Compare object for storage.
+ * FindPeaks now uses the machinery set up to decide which control method to use.
+ * Add IterativeControl to FP build.
+ * Bugfix: Called IterativeControl with the wrong parameter.
+ * Bugfix: Buffered Wigwriter did requires minimum stop for trimming.
+ * Bugfix: use correct remove command in trim for wigwriterbuffered.
+ * Bugfix: use same number of bins in iterative control on read and write to histogram.
+ * Much debugging and graphing capabilities added back.
+ * Bugfix: null pointer exception on trim of wig file, reversing order of tests.
+ * Add methods for placing vertical and horizontal lines on a graph
+ * Bugfix: graph image lines not being drawn in the correct places.
+ * Removing unnecessary imports in ApplyCompare
+ * Bugfix: IterativeControl was not resetting the number of times the identical result was seen when it was not the same.
+ * Formatting GraphImage
+ * rename variable for clarity + Enerjy warning
+ * Bugfix: now handle get attribute from sam record returns Short if read from Bam and Integer if read from Sam.                                                                                   
+ * Bugfix: Only strip zeros from the ends of numbers when there's still a "." in it.  eg, don't strip 10 -> 1, but do strip 10.40 -> 10.4                                                                                                                               
+ * Untested updates to SAMSnp Iterator.
+ * Patch to display input files in log file. (Requested by Nina Thiessen)
+ * Bugfix: don't print headers for empty buffers in buffered wigfile, use more efficient checks for when removals are acceptable.
+ * Replace underlying datastructure for BufferedWigwriter with a Linked List - attempt to speed up implementation.
+ * remove unused import from WigWriterBuffered
+ * faster version of wigwriter zero stripping.
+ * Make stepsize more flexible for wigwriter.
+ * New Parameter: -Wig_step_size, allows creation of wig files with fixedwidth != 1.   (Not yet tested)
+ * Update javadoc for Alignment dual use field.
+ * Removing unused Field "Genome" from AlignedRead
+ * Conversion of SimpleAlignedRead to Alignedread no longer used "genome" field.
+ * Remove unused field "Alignments", previously used to keep track of multimatch potentials - which are no longer used in sequence processing.                                                                                                                          
+ * Drop unused variables for calculating alignments number in iterators.
+ * update simple and reduced alignedRead objects for conversion to AlignedRead.
+ * A new function for trimming distributions below a threshold value.
+ * New Hyperbola/slope based method, which appears to provide reasonable (first pass) results.  Replaces Iterative method.
+ * Tie in for new parameter for Distribution - currenly commented until new parameter is created.
+ * make fixedwith and step size into final variables for wigwriter buffered.
+ * Setting variables to null when closing wigwriter.
+ * New parameter for FindPeaks: -min_coverage
+ * Distribution will now trim ld array to drop values below min_coverage.
+ * Enable use of Min_coverage through all files that use the buffered wigwriter;
+ * replace "ratio" with normalized value of peaks presented from control
+ * remove unused imports from Distribution class
+ * set max_ext_len to new length of array when trimming values below min_ht.
+ * Bugfix: missing cast to float on calculation.
+ * clearer output for IC.
+ * bugfix: percent should be shown as percent.
+ * Added filter and interpolate to control
+ * update javadoc
+ * working (in-testing) control
+ * use all non-zero points to normalize in control code
+ * convert hard coded values to use constants in control code
+ * use iterative interpolation for more accurate thresholding (non-integer based) with control
+ * print new graph of all peak pairs plus slope                                               
+ * remove unused functions.                                                                   
+ * New constants DOUBLE_TOLERANCE and FLOAT_TOLERANCE
+ * Change graphs being printed by control.  before (with slope), after (with slope), after (zoom with slope)
+ * Clean up output of iterative control.
+ * Rename IterativeControl to Hyperbolic Control to better reflect what it's doing.
+ * Update other functions and build that reference the Hyperbolic Control
+ * Bugfix: trap + fix potential infinity value for when linear interpolation fails to produce a valid approximation.
+ * Moved dual use field to a more appropriate field (structure to alignseq). Alignseq is only used by Chromosome object, for which beds are not suitable for use.                                                                                                       
+ * Remove Structure field from AlignRead (only used in vulgar iterator.)                                                            
+ * update all iterators to use slightly smaller aligned read object.                                                                
+ * Update alignedread objects to use structureless aligned read.
+ * Samiterator: replace " "'s with null.  
+ * Bugfix: trim_distribution was not trimming as far as required.
+ * Clean up Distribution to remove the extraneous parameter max_ext_len.                                                                                    
+ * Bugfix: return chromosome to blank space, instead of null in ReducedAlignedRead.  Chromosome should never be a null, even though it is a blank field for random reads. (Reported by Nina Thiessen)                                                                   
+ * Bugfix: wrong parameter being passed to maq read length, however, it was being passed in a context where it's never used. 
+ * Bugfix: Max_ext_length was 1 too long for calculating length of extension, placing a zero at the start of reverse reads, and a zero at the end of forward reads. (Identified by Nina Thiessen)                                                                       
+ * Remove debugging comments from Distribution class.
+ * Update Utilities Decimal points - fix rounding problems.
+ * Bugfixes for Decimal point revision
+ * Finally, a working version of the DecimalPoints function that does rounding correctly.
+ * update CurentVersion to 4.0.9
+ * Move zero stripping to utilities, where it can also handle small values with exponentials.
+
+
+4.0.8 - Oct 23rd, 2009
+
+ * The MCSetGenerator now works, although the name is somewhat misleading - it's actually a MC Set test to find the expected overlaps between data sets of different sizes.
+ * Adding release_notes to svn control.
+ * Some changes to Command line processing to improve error messages (changes suggested by Davide Cittaro)
+ * Pass LB to Bootstrap - this change was inspired by Davide Cittaro pointing out the help function no longer works.  Using Timothee Cezard's contributions to the LB will allow the bootstrap to be replaced - this is just the first phase of that change.                                                                                                                                
+ * Phase I conversion of all bootstrap functions to use LB.
+ * Making Bootstrap obsolete - untested, however.
+ * GenomeViewer converted to bootstrap-less init.
+ * AlignmentScrape converted to Bootstrap-less init.                                                                                                                                          
+ * BowtieToBedFormat converted to Bootstrap-less init. (untested)                                                                                                                             
+ * ConvertToAce converted to Bootstrap-less init. (untested)                                                                                                                                  
+ * FindFeatures converted to Bootstrap-less init. (untested)                                                                                                                                  
+ * Fixing accidental inclusion of two "output" parsing sets created while merging to bootstrap-less model.                                                                                   
+ * GenomicAlignmentAnalysis converted to Bootstrap-less init. (untested)                                                                                                                      
+ * TranscriptBiasAnalysis converted to Bootstrap-less init. (untested)                                                                                                                        
+ * formatting change TranscriptBiasAnalysis
+ * evaluate_snps converted to Bootstrap-less init. (untested)
+ * PSNPAnalysisPipeline converted to Bootstrap-less init. (untested)
+ * SNPAnalysis converted to Bootstrap-less init. (untested)
+ * MaqPetToBed converted to Bootstrap-less init. (untested)
+ * MaqToReadFormat converted to Bootstrap-less init. (untested)
+ * ALignSlice string change
+ * RegionToAberations converted to Bootstrap-less init. (untested)
+ * RegionToBed converted to Bootstrap-less init. (untested)
+ * SNP_Parser converted to Bootstrap-less init. (untested)
+ * Transcript_analysis converted to Bootstrap-less init. (untested)
+ * ReadsUsed converted to Bootstrap-less init. (untested)
+ * ElandExt iterator now filters out QC reads in addition to MM and NM hits.
+ * Modifications to AlignedRead to print out Eland Ext format, even if the source is not ElandExt originally.
+ * Formatting changes to FindFeatures
+ * formatting changes to Generic AlignRead Iterator
+ * Introduce the Query line to the Log Buffer
+ * Remove bootstrap code from CommandLine
+ * Update CurrentVersion to "4.0.8-prerelease (Bugfix test)"
+ * Bugfix: Eland Export files need conversion on quality scores.
+ * New utility: QualityReport: provides a binned graph of quality scores  by position for reads. Tested on ElandExt and Maq.
+ * Enhancement: Filter out empty rows in output for QualityReport
+ * Bugfix: remove unused import in QualityReport
+ * Javadoc for Generic_AlignRead_Iterator
+ * Update Build.xml to include Utilties.
+ * Enhancement: prettier formatting for QualityReport
+ * Bugfix: elements.length test incorrect in ElandExtIterator class (Bug reported by anonymous)
+ * Bugfix: "can't open file" error was printing an array instead of a string, resulting in garbage output.                                  
+ * Updating javadoc in aligned read.
+ * Formatting AlignedRead
+ * First pass SAM Snp iterator.  Identical to MAQ snp iterator, but with a buffer for accessing multiple snps at the same location (non-canonical bases).
+ * Bugfix: wrong variable used to generate snp in SAMSnpIterator.
+ * Add SAM snp iterator to generic snp iterator class.
+ * set svn properties and correct id string for SAMSnpIterator
+ * Simplifying code for WTSSPipeLineSNPIterator.
+ * Update all SNP Iterators to buffer when hitting non-canonical bases. 
+ * Update all SNP Iterators to use wrapper uppercase wrapper around non_canonical base splitting.
+ * Update LibraryDetails to use the LB.query interface.
+ * Cleaning up LibraryDetails.
+ * Cleaning up LibraryDetails.
+ * Cleaning up code for SAM Iterator - not necessary to have an "init" function - just point the overloaded function to "this(...)"
+ * AlignedRead should catch Unexpected Character Exception when using Reverse Compliments.
+ * Formatting only, MaqMapIterator
+ * Exon_Junction_Map class should catch Unexpected Character Exception when using Reverse Compliments.
+ * Formatting only, Exon_Overlap
+ * Enerjy, Escaping warning.
+ * Chromosome object now handles Unexpected Character Exception when using reverse compliment.
+ * In theory, this should be a faster, cleaner version of reverse_compliment.  Now throws unexpected Character exceptions if it does not recognize base.
+ * Remove unused library from ApplyCompare.
+ * Formatting change only, FindPeaks
+ * Generic SNP Iterator now uses dbsnp130 Iterator when dbsnp format is used.
+ * Assert Variables != null for AlignmentScrape
+ * Comment out unused function - will be useful later, I assume.
+ * Added in more dependencies for Unexpected Character Exception
+ * Escaping Enerjy warnings for test_maq_iterator.
+ * Rename dbSNPIterator to dbSNP126 Iterator
+ * New dbSNP130Iterator.                    
+ * Updated Schema for Variation Database
+ * Update flag message to include -psql flag.
+ * Updates to dbSNP130Iterator, now processing the snps.parsed.txt format cleanly.
+ * Filter - don't add SNPS that match canonical to db.
+ * Bugfix: unnecessary quotes on database version in schema.
+ * Added in file name for dbsnp130 source.
+ * Bugfix: Enable Lander waterman + authothreshold flags (Bug found by Deniz Koellhofer)
+ * Utility to identify number of unique read sequences in matching aligned files.
+ * Filling in missing SVN Properties
+ * Cleaning and errors on array init.
+ * Reformat string in Current Version
+ * Log Buffer, now has specific line for Version line of VSRAP
+ * Bugfix: coverage should be >=, not just =
+ * Use Uppercase strings only for seq compare.
+ * PSQL should use LB interface when possible (always).
+ * Use UUID for generating table names.                
+ * Add psql to help command (SNP-parser)
+ * First pass commit of SNP_Query for Variation Database. (Not yet working.)
+ * First pass query for snps of interest in SNP-Database.
+ * Small amount of cleanup to PSNPAnalysisPipeline
+ * Gigantic cleanup to GenomicAlignmentAnalysis, hopefully bringing it up to date with the other software in the package.  Testing not yet finished.
+ * Bugfix: char[].tostring() isn't actually a .tostring function. Fixed with "new String(char[]);
+ * Minor string changes to PSNPAnalysisPipeline
+ * Fixes to allow correct runs even with "n" characters in Chromosome object
+ * Trying to resurect GenomicAlanigmentAnalysis.  Still not working.
+ * work in progress on Sequence_compare
+ * Reverse default setting for transcript_profile in GenomicAlignmentAnalysis (Debugging.)
+ * Add in URL reference to format (Sam SNP format)
+ * set static property for drop_top_X_percent
+ * rename Silence_warning parameter to fit other parameter naming and avoid confusion with two similarly named parameters.
+ * ReadsUsed: rename process_fasta_file to better reflect it's function
+ * ReadsUsed: pass new parameters for creating chromosome.             
+ * MCSetGenerator now uses array of gene numbers for more accurate simulation.
+ * AlignmentScrape: rename process_fasta_file to better reflect it's function
+ * AlignmentScrape: pass new parameters for creating chromosome.             
+ * AlignmentScrape: now accepts min_base_quality and min_aln_quality instead of a single maq_quality filter.
+ * Updates to Variation Database Schema, suggestions by Nina Thiessen
+ * SNP_Parser: rename process_fasta_file to better reflect it's function
+ * SNP_Parser: pass new parameters for creating chromosome.             
+ * SNP_Parser: now accepts min_base_quality and min_aln_quality instead of a single maq_quality filter.
+ * GenomicAlignmentAnalysis: rename process_fasta_file to better reflect it's function
+ * GenomicAlignmentAnalysis: pass new parameters for creating chromosome.             
+ * GenomicAlignmentAnalysis: now accepts min_base_quality and min_aln_quality instead of a single maq_quality filter.
+ * TranscriptBiasAnalysis: pass new parameters for creating chromosome.  Script only accepts eland, so setting new parameter to zero.
+ * evaluate_snps: rename process_fasta_file to better explain that this creates new chromosome.
+ * PSNPAnalysisPipeline: rename process_fasta_file to better reflect it's function
+ * PSNPAnalysisPipeline: pass new parameters for creating chromosome.             
+ * PSNPAnalysisPipeline: now accepts min_base_quality and min_aln_quality instead of a single maq_quality filter.
+ * SNPAnalysis: pass new parameters for creating chromosome.  Script only accepts eland, so setting new parameter to zero.
+ * Chromosome : Min_base_quality is now a parameter, not a constant.
+ * Forgot to commit several changes to PSQl library, to include new changes to schema - differentiating minimum alignment quality and minimum base quality. (Pointed out by Peter Andrews)
+ * Initial commit of a buffered wig writer - this can be used to solve problem of "excess zeros" in wig files, as well as to do variable step wig formats.
+ * WigwriterBuffered is now ready for testing.  Will trim zeros from the front and back of sections, but does not strip from the middle.
+ * WigwriterBuffered also supports fixedStep wigs of size > 1.
+ * Frameworks is in place for variable step format.
+ * simplifying WigwriterBuffered.
+ * Clarifying scopes in WigwriterBuffered
+ * Deprecating Wigwriter
+ * Chromosome now uses WigwriterBuffered
+ * ApplyCompare now uses wigwriterBuffered
+ * FindPeaks now uses WigwriterBuffered
+ * PeakDataSetParent now uses WigwriterBuffered
+ * AlignSlice now uses WigwriterBuffered
+ * Fixes problem of BedIterator adding one each time file is read (Found by Nina Thiesen and others)
+ * Removing deprecated Wigwriter.
+ * Update Build.xml to use new Buffered Wigwriter
+ * BUGFIX: missing else clause in read-ahead buffer caused blurring of peak boundaries. (Bug identified by Cydney Nielsen)
+
+
+4.0.7 - Sept 28th, 2009
+
+ * Automate copying of release notes (mirror changelog.txt)
+ * Put a "noprepend" option on ConvertToBed (requested by Obi Griffith)
+ * missing SVN properties for MapHeaderInfo
+ * Fix incorrect string in ConvertToBed
+ * New Code for Mahalanobis distance calculation.  Original obtained from mhsatman.com.  Code has been cleaned up, stripped and reformatted from distributed version. (Original code under a licence of "Free, but reference me in your project.")                                                                                                                                                                        
+ * Matrix: Make a real copy of the array, rather than just a pointer.
+ * Add template for VCF format SNP Iterator.
+ * Saves one unnecessary step of adding peaks back after calculation. All Regression Calculations are done on a separate peak set.
+ * Now add regression_trim parameter, allowing top X% of peaks to be trimmed off before regression calculations for compare and control.
+ * Allow MC simulation to run even if the coverage is higher that the eff. chromosome size
+ * Use the coverage as the chromosome size in that case                                  
+ * Hack of the MC simulation to allow the chromosome size to be greater than coverage
+ * Bugfix: add a forgotten null check in SAMIterator (bug reported by Davide Cittaro)
+ * First Pass Implementation of the VCF Format SNP iterator
+ * Drop unused variables in VCF SNP iterator
+ * Bugfix: Patching Exon_overlap, which was returning too many results.
+ * Bugfix: Patching Exon_overlap, which was returning too many results - second location
+ * Changing variable name in Exon_Overlap just for clarity.
+ * Bugfix: Off by one error for MAQ files confirmed and debugged in ConvertToBed
+ * Enhancement: Force garbage collection to reduce memory overhead in ConvertToBed
+ * Remove Debugging Statement for Junctions.                                      
+ * Testing new MC modifier for when cov>chrsize.
+ * Test for random set overlap statistics (Monte Carlo.)
+ * couple more lines of code for MC Set Generator
+ * adding -psql option to snp parser
+ * Adding -psql option to AlignmentScrape, changing db password.
+ * Changing LibraryDetails class to allow psql options to be provided on the command line.  Probably needs further refinement.
+ * Upgrades to Psql interface for greater flexibility and stand-alone config file
+ * Upgrades to dbSNPimport to use new psql structure.
+ * Fix error message in Snp_Parser
+ * updates to PSQL.conf
+ * Change password in psql config
+ * Add new options to SAMIterator to allow user to silence warnings it throws.
+ * propagate the option to GenericAlignedReadIterator and FindPeaks.
+ * Other user of GenericAlignedReadIterator disable this option (ie allow warnings)
+
+
+4.0.6 - Sept 3rd, 2009
+
+ * New File to ensure that people can tell what version of VSRAP they are running.
+ * Adding in new Curent version announcement.
+ * Update: Now printing 3 png images per chr.  Will need to make that optional.
+ * Harmonized compare and control versions
+ * control now produces png images as well.
+ * Add currentversion class to all builds.
+ * Bugfix: completely untested revision of math for linear regression.  Will continue looking at this.
+ * Bugfix: finished the equations in linear regression filtering.  Correct values, I believe.  Still untested.
+ * Spacing for source code
+ * Bugfix: control now also shows alpha value.
+ * Quick cleanup in ApplyCompare to remove unused code.
+ * Get the signs right this time, in linear regresssion.
+ * Now using only low values for p, which makes results easier to understand.
+ * Set p value to zero when it should be at the tail end of what can be handled by the erf function.
+ * Adding in version release notes going forward.  starting with 4.0.5.txt
+ * Bugfix: tested and verified math for linearRegression perpendicular
+
+
+
+4.0.5 - Sept 1st, 2009
+
+ * Build requirements changed to java 1.6 from 1.5
+ * incorrect build call for conversion utils      
+ * move function for translating between base and numbers to Utilities.
+ * Function for translating between base and numbers now throws errors on unexpected characters.
+ * Update Build file to reflect new dependencies on unexpectedcharacterexception                
+ * Modified SNP object to now hold the coverage of the reference base.
+ * modified SNP naming convention for coverage variables to get_coverage_*                                                                                                                                                                                               
+ * Modified all objects using SNPs to reflect new naming of coverage, as well as new naming.                                                                                                                                                                             
+ * Tweaks to the WTSSPipeline SNP iterator.  Still untested.                                                                                                                                                                                                                            
+ * Correct displayed Version name of wtss pipeline snp iterator
+ * Bugfix: SNP class was returning the wrong value for reference coverage                                                                                                                                                                                                                    
+ * Removing debug comments                                                                                                                                                                                                                                                                  
+ * Bugfix: major bug in method for processing alpha values.  Now corrected.  Thanks to Gordon Robertson and Deniz koelhofer for raising the issue                                                                                                                                           
+ * added wtss pipeline to generic_SNP_iterator                                                                                                                                                                                                                                              
+ * Working wtsspipelineIterator
+ * AlignmentScrape - removing or replacing debug statements
+ * Modify comments in wig writer to prevent Eclipse from thinking it's an anotation of sorts.                                                 
+ * Graph image - removing debug statements
+ * Debugging bugfix: suspected error in int[] version of process_subpeaks_on
+ * Remove unused headers from psql interface class
+ * Automated reformatting of SAMIterator class to meet package standard formatting.
+ * Fix incorrect order of imports in wtsspipeline snp iterator class
+ * text compare should not be done with ==.
+ * Bugfix: Filtered wig files had the same name field, and couldn't be loaded at the same time.
+ * Switching p value to a double.
+ * bugfix: Replace get max location with get peak location.
+ * Bugfix: p should be a double. (keep precision.)
+ * Bugfix: minPeakDesc was missing the get_peak_location function.
+ * Make p value a double to retain precision.
+ * Formatting in build file.
+
+4.0.4 - August 26, 2009
+
+ * Bugfix: ConvertToBed.log was incorrectly named AlignedReadToBed.  Now fixed.
+ * ConvertToBed can now process junction mapped locations with propper flags.  
+ * SimpleAlignedRead now has a .toAlignedRead command.
+ * Build.xml updated to compile updated version of ConvertToBed.
+ * Updating header for the constants file.
+ * spacing for FindPeaks.class
+ * ConvertToBed now accepts -qualityfilter flag, for filtering during conversion.                                                                   
+ * Bugfix: don't write out junction reads to a chromosome of same name - just put them in the right place.                                          
+ * spacing changes                                                                                                                                  
+ * Minor spacing change                                                                                                                             
+ * Adding Postgresql jar to the repository for use with new variation DB project                                                                    
+ * Bugfix: Build.xml was not calling building the Ace file writer, Convert to bed and bowtie to bed were missing several libraries required in the jar files.                                                                                                                                           
+ * New function LoadElandReads into ReducedAlignedReads class                                                                                       
+ * New Error Type: MysqlInterfaceException                                                                                                          
+ * New Error Type: PSQLInterfaceException                                                                                                            
+ * First Pass implementation of Alignment_Scrape - the beginnings of an institution wide SNP call database storage facility.
+ * Add Properties to MysqlInterface - won't be using this module, but it should probably remain as a reference for a while.
+ * Rename Alignment_Scrape directory to SNP_Database
+ * Rename Alignment_Scrape directory to SNP_Database
+ * Move file conversion utilities to their own directory in build.xml
+ * Add Validation table to DB schema
+ * updates to db schema
+ * removing mysql interface for db project.  will not be updated, so it should be removed.
+ * Update schema for less aligner-specific field
+ * Update PSQL Interface to catch up with new database design
+ * Update AlignmentScrape to use new API                     
+ * Clean Up and bugfix to AlignmentScrape: correctly assign aligner version.
+ * Snp parser now recognizes aligner, aligner version, snp caller and snp caller version.
+ * snp parser now uses new framework for psql db.                                        
+ * More setup work for SNP Parser.
+ * Bugfix : Was not returning full list of overlapping features (Bug identified by Tim Cezard)
+ * Carry Bugfix from Overlap<Exon> to Overlap<Genes>
+ * Broken Snp object parser. will use as template for many SNP parsing iterators.  (Currently Broken.)
+ * Adding in the ConstantsFile - a break up of the constants file and the Enemble library.
+ * Modification to SNP object to better hold data required for SNP database in progress.  Other classes now use modified SNP object.
+ * Tidying up SNP object (Enerjy errors.)
+ * Put warnings into Javadoc for Exon Overlap search - may return incomplete data lists for some datasets.
+ * Working First pass, using Maq SNP_calls
+ * Some rearrangements for clearer modularity of SNP db
+ * Now have a generic SNP Iterator lass that can be used to call the various forms of SNP files.  Simplifies the interface tremendously.  based off of the generic aligned read iterator coded by tcezard.                                                                                              
+ * SNP_parser now uses the generic Snp iterator interface - hardcoded to MAQ for the moment.
+ * fix type problem in tuple equals
+ * New SNP parser for "Andy's" format, which is similar to MAQ's format.
+ * PSQl interface now keeps track of number of inserts it makes to each table, and prints it out when completed.
+ * Generic Snp iterator expanded to include "Andy's" format.
+ * Cleanup to snp parser, and now has "-format" flag, so you can provide different formats, even if same snp caller has been used.
+ * working on faster method for adding records using a temporary table.  Not debugged yet.
+ * bugfix: mistake in SQL query (= null vs. is null).  faster method is now working!
+ * Addition of new properties for work with SNP in database, as well as new accessors and renaming of accessors for clarity
+ * Change call to match new SNP properties
+ * Update calls to SNP object to match new accessors
+ * Update calls to SNP to match new accessor names
+ * Commenting out unused accessors in saturation data holder.
+ * fix schema syntax for generating proper keys on databse.
+ * First step to replacing PSQL Interface with new version.
+ * Moving PSQLInterface2 back to PSQLInterface
+ * Setting SNP_Parser to use PSQLInterface
+ * Add ability to pass through homozygous/heterozygous calls through iterator    
+ * Add Homozygous/heterozygous to SNP object.
+ * PSQL interface now passes homozygous/heterozygous calls to the database, when available.
+ * Adding SVN Keywords to SNP_Database
+ * Bugfix: change heterozygous to type integer from char in temporary table.
+ * Add new conf file for PSQL database access.
+ * Homozygous is an int, not a char.
+ * Stat collecting variables should be file dependent, not global.
+ * Formatting changes - set LB to null on destroy.
+ * Adding in new iterator, for the local format in which dbSNP variations are stored.
+ * Generic SNp iterator now uses (local) dbsnp format
+ * Library object - to hold the information stored in the Library table
+ * Utilities for working with Libraries - modifying details.
+ * Moving SNP_Database to projects directory.
+ * second half of move - delete origin.
+ * SNP interface to Aberation upgraded to use new SNP call.
+ * Update package imports
+ * add dbsnp details to annotation table.
+ * first Pass method for importing dbSNP.
+ * first pass dbSNPimport
+ * more effiecient batch processing.
+ * bugfix using incorrect table name
+ * Working method for inserting dbSNP data into database.  Can be used as a template for other large data sets.
+ * Change headers in schema into psql compatible comments so that the full file can be used as a script in psql.
+ * Process dbSNP in smaller batches,
+ * Use vacuum in dbsnp to clean up after each batch.
+ * bugfix: dbSNP was using the wrong columns assigned to each value.
+ * initial commit of scaffolding for SAM iterator.
+ * Bugfix: Inserting new snps have to be done taking the canonical/alt into account.
+ * Bugfix: don't vacuum database after each dbSNP insert - way too slow.
+ * New Libraries for sam/bam format support extract from Picard API
+ * picard-1.03.jar contains all from net/sf/picard/**/*.*          
+ * sam-1.03.jar contains all from net/sf/samtools/**/*.*           
+ * SAMIterator can now read sam/bam file but need more work to handle the splitted reads 
+ * Adding jars to classpath for sam/picard
+ * Add a new index to snp table.
+ * Select distinct SNPs when adding to DB.
+ * SAMIterator now insure than the aligned reads are sorted by start
+ * It split in several AlignedRead any read that has several aligned block
+ * SAMIterator now has two type of usage: one allowing the split reads one removing them.
+ * The removed read goes in the filtered reads.
+ * New parameter in Findpeak's Parameter that allow access to sam/bam iterator
+ * Parameter forces that if extension is used the split read will be filtered out.
+ * SAMIterator filters out all unmapped reads and badly formated lines
+ * SAMIterator implements the max_pet_size and qualityfiltering it also creates split read with split sequence/quality now
+ * Enhancement: PSQlInterface now locks the snp table before doing addition of Snps and observation, preventing concurrency errors from accruing.
+ * Update location of PSQL Snp table locks, to spend less time locked, and not lock when unnecessary.
+ * Now locked for dbSNP insert too.
+ * Bugfix: PSQL interface had an error confusing aligner and library_ids.
+ * Add another process to PSNPAnalysisPipeline to handle SAM/BAM files
+ * Binary map file to be used for testing map iterators.
+ * Javadoc for MAQmapIterator.
+ * formatting for javadoc MAQmapIterator.
+ * Generic_AlignRead_Iterator using The SAM/BAM iterator
+ * First pass structure for junit testing.
+ * Bugfix: SamIterator was creating two time the first fragment of a split read
+ * minor spacing change.
+ * Adding two new libraries to classpathentry as exported.
+ * update build.xml file to compile SAM/BAM format into all software using generic_aligned_read iterator.
+
+
+4.0.3 - July 27, 2009
+
+ * Bugfix: Incorrect variable while writing out mapfiles.
+ * A simple library for producing graphs within the context of FindPeaks.  Supports PNG and JPG.  Many attributes are currently hardcoded.                                                                                                                
+ * Replacing the overly specific variable pair object with a more generic model: Tuple<Object,Object>
+ * Upgrade all FindPeaks Modules to use Tuple<> instead of IntPair, FloatPair, FloatInt objects.
+ * Update Build.xml to include Tuple.class
+ * First Pass build of HistogramImage creating object.  Will take any histogram and generate a histogram image.
+ * minor improvements to image libraries.
+ * Adding SVN:Keywords to new objects
+ * Bugfix: writing out files was dropping the minimum height requirement due to the incorrect use of a gt or eq, instead of just gt                                                                                                                       
+ * Bugfix: applycontrol parameters should be sent the whole dataset, which will require normalizing for proper statistics.   
+ * LinearRegressionPerpendicular now exposes slope for use in higher up normalizations.
+ * Apply Control now requires a normalization for significance calculation.  This replaces the previous method of calculating p-values for the peaks in the peak files (when available.)                                                                  
+ * FindPeaks now makes appropriate calls to get Normalization factor and utilize it (when available) for writing out peaks files.                                                                                                                         
+ * PeakDataSetParent uses normalization and passes it along to write out peaks files.
+ * Change default window_size to 400.  100 was WAY too small.
+ * Candidate code: Restore FDR file printout for MC_FDR.
+ * Candidate code: Skip chromosomes who's names don't match for control.
+ * ApplyCompare now exposes slope for use in higher up normalizations.
+ * Don't try running peakstats based FDR when peakstats is returned null because the data set doesn't make sense.
+ * Significantly upgraded the graphics produced by graphimage.  Applycompare now uses them.
+ * Removing unneded main for graphImage
+ * More development on Histogram image, removing unneded main.
+ * One more gentle reminder that eland data must be sorted.
+ * putative fix for situations when the control/compare data set has one less chromosome than the sample data set. (Bug identified independently by Scott Diguistini and Marion Leleu.)                                                                   
+ * Update build.xml to include graphic generating files used for compare scatterplots.
+ * Added ability to generate lines to graph image  (based on slope and intercept)
+ * ApplyCompare now also writes lines to image                                   
+ * LinearRegressionPerpendicular allows access to intercept to other modules.    
+ * String changes for consistency ("writing to : ")
+ * String changes for consistency ("writing to : ")
+ * Bugfix: two calls to New PeakDataSetParent(control) - extra one removed. (Bug Identified by Marion Leleu)
+ * Minor string change - remove extra space.  Yes, the commit message is much longer than the code change.
+ * Add Bowtie to Bed Format to build file.
+ * Bugfixes for Filtering: Should be using Sigma squared, not sigma, in calculating distribution.
+ * Bugfix: if compare chromosome is null, then don't try to make comparison.
+ * Bugfix: when graphing in log/log mode, treat points of height < 1 as 1.
+ * Producing two jpgs: before and after filtering, for greater clarity.
+ * Flip height and width in basic image init, to conform with the rest of the graphics package standard notation.
+ * Bugfixes to the GraphImage module.  Now producing correct images.
+ * Move Error Checking into the AlignedRead Object - cleaner implementation, and more flexibility for future re-use.
+ * New Error checking on AlignedRead direction.  Must be "+" or "-"
+ * throw error when alignlength is less than zero, not less than one.
+ * Javadoc and spacing changes.
+
+4.0.2 - July 6, 2009
+
+ * Mapstore exposing int_based, so other map users can tell which map to retrieve.
+ * Bugfix: Must ensure that correct map is retrieved when writing out filtered wig files.  Previousversion returned only the int based map.  (Bug found by Denis Koellhofer)
+ * Wigwriter can now write out a straight float - it handles the conversion internally.  New dependency on Utilities class.
+ * Rename variables "X" to "x" for clearer code.
+
+4.0.1 - July 4, 2009
+
+ * Update Buildscript to point to "fp4"
+ * Add BedIterator to ConvertToBed in case of someone tries to convert bed file into bed file :)
+ * Enhancement: Adding GeneAdaptor to Ensembl class. For use in FindFeatures.
+ * Renaming FindFeatues to FindFeatures.
+ * Renaming FindFeatues to FindFeatures.
+ * Updates and changes to build.xml including FindFeatures.
+ * Exon_Overlap also gives intron overlaps now.
+ * Bugfix: FindFeatures correctly looks for *.aberations files
+ * RegionToAberations now in build file.
+ * Bugfix: Attempting to write out wig files with a defunct applycontrol fails. (Bug caught by Deniz Koellhofer)
+ * String Changes.
+ * De-deprecating writePeak3, which prints out p for each peak.
+ * Bugfix: improved solution for bug found by Deniz Koellhofer
+ * Line Formatting in Exon_Overlap
+ * Some reformatting for Findpeaks - cleaning up file closing.
+ * Upgrade: FindFeatures only gets the list of genes and exons once per chromosome.
+ * Updating text in FindFeatures to be more explicit about what's being processed.
+ * Bugfix: missing colon in Exon_overlap output.
+ * Cleaning up Process_Exons.  Remove support for slider - I don't believe it's being used anymore.
+ * putting back the "slider" exon processing, as it seems to be used elsewhere, as well.
+ * spacing change - PSNPAnalsysPipeline
+ * Update Build File for less redundancy and greater clarity about what's being built.
+ * New Method for Apply compare: print out filtered peaks files.
+ * Remove redundancy in filenames for filtered Peakwriter
+ * Enabling FindPeaks to produce Filtered peaks list with control/compare
+ * Enhancement: if chromosome names don't match, drop the sample if it contains the word "_random".  This is because the chr19_random appears to come after chr1, but appears first in the .map file.                                                                                                 
+ * Write out filtered peak in both single file and multi file control/compare experiments.                                                         
+ * Bugfix: only write out filtered peaks if not (index == -1). (e.g. there is a peak there.)
+ * Changes the default behaviour of the program.  Only swith into "multiple file" mode if there are multiple files on the command line AND if the file type is one of the expected multiple file type formats.                                                                                        
+ * Bugfix: Retrieving control threshold fails when dataset is empty.  Now returns a threshold of zero. (Bug identified by Deniz Koellhofer)
+ * Bugfix: Bed files are off by one in start position.  Bed files are zero based and exclusive at the end.  (Bug found by Nina Thiesen)
+ * Bugfix: Generic AlignRead Iterator was incorrectly reading two lines at the start of the file, and next was not being set to null, which causederrors downstream if double read was not performed.  (Bug found by Nina Thiesen)
+ * ApplyCompare can now write out a wig for just filtered peaks.
+ * Remove wig init from FindPeaks main and move to Wigwriter class.  No longer requires parameters class.
+ * Enable filtred wigs for compare/control
+ * Cleaner filename for wig files. "_sample" now goes before file extension.
+ * Cleaner filename for wig files. "_sample" now goes before file extension.
+
+
+4.0.0.0 - June 23, 2009
+
+ * Bugfix: -window_size can be used with control or compare, not just compare modes.                                                                                                 
+ * Bugfix: Error in std dv. calculation for saturation + MCFDR.                                                                                                                      
+ * Remove commented out code from FindPeaks Saturation + MCFDR.                                                                                                                      
+ * Bugfix: Error in std dv. calculation for saturation + MCFDR. (second location)                                                                                                     
+ * Clean up - removing debug statements from PeakDataSetChild, as they are no longer needed.
+ * Bugfix: changing ++ operator to "+= 1" to prevent non-concurrent modifications of value - hopefully fixes stalling thread problem.
+ * Bugfix: If no coverage is found during saturation (at low threshold), then MC will not be run over that chromosome.
+ * Bugfix: Saturation should be off when not explicitly in saturation mode.
+ * Bugfix: Explicitly turn off saturation mode when not in saturation mode for PeakDataSetParent.  Major speed increase!
+ * Remove debug signal - Missing thread problems does not seem to occur anymore.
+ * BugFix: Min Batch Size too large for Chr MT.  Fixes problem with zero reads accumulating.
+ * Bugfix: problems with final read on MT chromosome, causing endless loop if chromosome saturated.
+ * Bugfix: if threshold is invalid, do not use it for calculating auto_threshold in saturation.
+ * Change constant for batch_size for MC simulation to 1000
+ * String changes.
+ * Bugfix: put in check for nulls in generate_histogram.
+
+
+3.3.3.2 - June 15, 2009
+
+ * Updated constants.conf to use Ensembl 54.                                                                                
+ * Bugfix: Superfluous tab in Writepeak2 routine.                                                                           
+ * Bugfix: potential null exception error when saturation and MonteCarlo used at the same time.
+ * Fixing Javadoc
+ * Rename max_PET_len to max_pet_size
+ * Change format of file produced by FindFeatures.  Results are now more easily post-processed.
+ * Refactor variable names for MaqPetToBedFormat, in preparation for new flags.
+ * Enhancement: new flag for MaqPetToBed to throw away all reads that are not flagged "18" (perfect pairs) by maq. (Requested by Timo Lassmann)                                                                                                         
+ * Adding missing SVN properties
+ * RegionToFeatures renamed to RegionToAberatinos for clarity
+ * Deleting RegionsToFeatures - has been replaced with RegionsToAberations
+ * Bugfix: Missing dependency in build.xml; SeparateReads requires MAQmapIterator.class (Identified by Jeremy Leipzig - bug 2800649).                                                                                                                   
+ * New warning - if -saturation and -iterations are used at the same time, you must use -autothreshold to set the cutoff.  Otherwise, saturation thresholds will not be applied.                                                                        
+ * Removing debugging statements.                                                                                           
+ * SaturationDataHolder now has capacity to store reads used, required for MonteCarlo analysis.
+ * Saturation data holder now builds get_key into processing reads_used.
+ * PeakDataSetChild now stores reads used in Saturation Data Holder.
+ * New Pass-through function to return list of reads used by child processes.  Required for MC.
+ * Bugfix: Saturation Data Holder must initialize Reads_used object.
+ * Bugfixes: Major changes to operation of MC + Saturation.  Graphs produced are similar to "classical" saturation curves.
+ * Bugfix: used wrong variable for MC FDR * Saturation analysis.
+ * Small change to .classpath file, likely triggered by upgrade to Eclipse.
+ * Bugfix: attempt to fix lost threads in saturation analysis.
+ * Add BASE_TEN as a constant, for use with logs.
+ * Peak heights are no longer final in PeakPairIdx, and they can now be log trasformed and reverted.
+ * Fix string formattin: was too long.
+ * PeakDataSetChild now returns true if completed successfully.
+ * Untested infrastructure for log-transform in compare method (intended for WTSS analysis.)
+ * Bugfix: incorrect value being assigned in during log_transfor()
+
+3.3.3.1 - May 14, 2009
+
+ * Bugfix: bounds checking required if searching through the first exon of the chromosome.
+ * Bugfix: sometimes MAQ gives PET tags an indel flag which points to there being an indel beyond the end of the aligned read.
+ * Bugfix: don't iterate over exons called past the end of the chromosome.
+ * Bugfix: slightly better version of previous patch - use length of canonical sequence.
+ * Bugfix: The histogram of Transcript_Bias was using -hist_start instead of hist_start: fixed now
+ * Bugfix: Filtering for compare (bi-directional) was incorrectly using the wrong peak index for removing false calls.
+ * Bugfix: Filtering for compare (bi-directional) was using minimum >1, instead of minimum >=1.
+
+3.3.3.0 - May 11, 2009
+
+ * Text changes.
+ * Update changelog
+ * New minimal peak description object for use with peak saturation.
+ * This does not compile - it breaks code.  I will work further on it tonight.
+ * SaturationDataHolder is still broken, but is now much LESS broken.
+ * Saturation DataHolder is still broken, but now has the main stucture in place.
+ * Saturation Data Holder now compiles.  Completely untested.
+ * Removing unneeded functions from SaturationDataHolder.
+ * SaturationDataHolder can use LB, rather than System.out.
+ * Keep iterations in SaturationDataHolder.
+ * Bugfix: SeparateReads lost option to use "elandext".  (Patch provided by Deniz Koelhofer)
+ * Rename ReadReader to something more descriptive: PushBackIteratorWrapper.
+ * Forgot to simultaneously remove ReadReader when renaming.
+ * Stripped version of PeakDataSet for use as Parent in threaded Saturation analysis.  Does not yet compile.
+ * Stripped down PeakLocation class for use with MinPeakDesc and reduced information content in Saturation analysis.
+ * More progress on Parent process for Saturation Analysis. Still does not compile.
+ * Updates to PeakDataSetParent - still won't compile, but getting closer.
+ * First Pass at the PeakDataSetChild - also won't compile.
+ * Can now pass SaturationDataHolder vectors of peaks.
+ * One part of Child (SET) is mainly complete. (Still doesn't compile)
+ * PeakDataSetChild now compiles. (Untested.)
+ * Everything now compiles.  Some formatting changes. 
+ * Bugfix: missing library for findpeaks 3.3.2.2
+ * Committing Threadded Saturation - I think this is almost working, however, it disables many current functionalities.  (Consider this code broken for the time being.)
+ * Bugfix: Child process was missing a clear buffer command, and was not skipping all reads below threshold.
+ * Applying Saturation bugfix to child PET version.
+ * Bugfix: Solved IllegalMonitorStateException in SaturationDataHolder.  Replace buffer = new buffer... with buffer.clear();
+ * Commenting out debug statements in Saturation child process.
+ * Upgrades to the Saturation analysis, and work in progress towards returning control-based results.
+ * Cleaning up string for Maq read size.
+ * Saturation Data Holder now stores the Lander Waterman stats (number of peaks of height 1 and height 2.
+ * Saturation Data Holder now returns both Lander Waterman stats and the histograms for each data set.  They are guaranteed to return in the same order.
+ * Peak Data Set Child now calculates and stores the Lander Waterman stats.
+ * Peak Data Set Parent calculates and stores the Lander Waterman stats.
+ * FindPeaks commit:
+ * FindPeaks now uses a single LB instance.
+ * FindPeaks now works in Saturation Mode (only) for "one file" mode.
+ * Make mapkey an object variable - it probably should have been in the first place.
+ * Remove deprecated Directional_reads.  If we want it again, it should be a clean re-think.
+ * Use an intPair for LW stats in PeakStore.
+ * Histogram now can return the count of values in the bin equal to and greater than a float/int passed to it.
+ * Alternate method for ApplyControl, allowing for the use with Saturation analysis.
+ * cleaning up use of peaks in PeakDataSet.  Will now transfer this over to Parent version, to complete the merge.
+ * Remove support for adaptive method in PeakDataSet. (Remerge is nearly complete.)
+ * PeakDataSetParent is now harmonized with PeakDataSet.  This will allow integration of Saturation with the main loop of FindPeaks.  (Still some work needed, however).
+ * Parent object in Saturation no longer writes to the Saturation Data Holder.  (It was unnecessary, and this way will be much cleaner.)
+ * All objects now use PeakDataSetParent instead of Peak Data Set.
+ * Saturation always assumes that the "parent" class will handle the "1.0f" iteration, and allow the children to handle all others.  No longer necessary to store the information for the 1.0 in the saturation data holder, or to use the -1 on the length of the array elsewhere.                                                                               
+ * Bugfix: forgot to init LW IntPair
+ * Formatting changes to PeakStore.
+ * Bugfix: More/Better error checking for invalid linear regression statistics. (Inspired by David Arenillas)
+ * Staturation should now be integrated into FindPeaks (one file data set only.)  This commit breaks the code, as there are parameters needed to engage the machinery that are being explicitly used, but do not currently exist.                                                                                                                                 
+ * Init a few variables
+ * Make it explicit that the current implementation only works with the -control flag.
+ * Removing Old PeakDataSet, supersceeded by PeakDataSetParent
+ * Verbatim move of Saturation from One_file setup to multiple_file setup.  Untested.  Still will not compile.
+ * Complete removal of Adaptive distribution.  The overhead is just too much, and the same information can be obtained from the lab that runs the sequencing.
+ * Remove remaining parts of adaptive distribution.
+ * Removed commented out code from FindPeaks class.
+ * Remove Smooth parameter from FindPeaks code.  No longer needed, since adaptive has been removed.
+ * Remove adaptive code from Distribution class
+ * Making progress towards full integrated saturation code.
+ * Histogram now keeps track of the number of items binned.
+ * ApplyControl upgraded to handle several new formats for control data (eg, MC & LW)
+ * PeakStats can now return the LW pair from it's embedded peak data.
+ * PeakStore returns LW pair, required for PeakStats to obtain it.
+ * Fixing implicit declaration.
+ * FindPeaks class now compiles.
+ * Remove more places where Adaptive distribution is no longer in place.
+ * FindPeaks now should run saturation with both MC and control, and is migrated to both multi-file and one-file modes.   Still missing are parameters to control it.  Otherwise, it should be ready for testing.                                                                                                                                                 
+ * Bugfix: saturation flag tests wrong variable for parameters.
+ * Bugfix: update build.xml file to include PeakDataSetParent and to remove Adaptive.
+ * Update build.xml to include SaturationDataHolder
+ * Update build.xml to include PeakDataSetChild
+ * Update build.xml to include PeakLocatorSaturation
+ * Update build.xml to include MinPeakDesc
+ * Update build.xml to include SaturationDataHolder subclass bundle.
+ * Debugging commit.  random_numbers == null?
+ * Shorten Version string in LB, now that version numbers are > 1000.
+ * Debugging random_number buffer being null.
+ * Bugfix: only run saturation if -control or -iterations are specified.
+ * Force -autothresholding to be on when using saturation.
+ * A little more verbose when doing saturation analsyis.
+ * Debugging commit - more verbose following code.
+ * Bugfix: get_threshold has an off-by-one error.
+ * Slightly cleaner version of array of saturation points.
+ * Cleanup.  Syncing line numbers for debugging.
+ * Bugfix: using incorrect variable for applycontrol when printing out.
+ * Bugfix: put in a mechanism to allow main thread to halt until child threads complete.
+ * Bugfix: saturation should write out one file per chromosome.
+ * Bugfix: Forgot part of the else if statement in an else. (Bug identified by G. Robertson)
+ * Bugfix: use of implicit initialization allows child processes to pass information before the thread is ready to accept it.
+ * Simple clean up to FindPeaks
+ * Bugfix: missing keyword "else" in an "else if" - would have thought the compiler would complain.
+ * replace misleading thresholding comments with real value for autothreshold.
+ * The calculateLanderWatermanFDR function can now return the height - Need to change the hard-coded FDR threshold                       
+ * PeakPairIdx can now accept (and down cast) doubles  (to float).
+ * First Pass at enhancement to LinearRegressionPerpendicular, using the log of the values to reduce the variance as the values grow.
+ * More changes to linearRegressionPerpendicular.
+ * Quality filter minimum parameters log message didn't conform to the other flag indicators.
+ * Remove more dist_type = 3 indicators.
+ * Revert LinearRegressionPerpendicular:  Linear regression can't be calculated on a data set after a non-linear transform has been done.  Violating the laws of math is cool, but just doesn't make sense here.                                                                                                                                                  
+ * More informative debug, when threads don't finish.
+ * New thresholding mechanism that solves several of the key flaws in the previous version.
+ * FindPeaks works with new Thresholding mechanism.
+ * Clean up warning in VulgarIterator
+ * Remove unused imports.  Where did they come from?
+ * Commenting out warning on thread.sleep
+ * Added new function for getting arrays of descriptions, required for new compare thresholding.
+ * Cleaning up warnings from Energy.
+ * major duplication of code in ApplyCompare, to do asymetrical compares, when the saturation data does not have a full map behind the peak descriptions.
+ * Javadoc update.
+ * Can now get count of peaks from each compare object.
+ * New forms of threshold and histogram printing for ApplyControl.
+ * LanderWaterman now gets the objects it needs instead of having to look up the histogram and LW stats it needs.  This makes it more generically useable.
+ * Can now use the LinearRegressionPerpendicular to filter only the peaks below the calculated slope + intercept.
+ * pass through method that allows the main thread to collect a list of peakvalues that were returned (min peak desc) instead of just histogram summaries.
+ * CalculateFDR can now be called with a histogram instead of just a PeakStats object.
+ * Coding in progress - major rewrites - this (again) breaks trunk.
+ * Minor cleanup to LanderWaterman - Javadoc and unneeded dependency.
+ * Cleanup ApplyControl Javadoc
+ * Minor cleanups to avoid enerjy warnings.
+ * Escape Enerjy warning.
+ * FindPeaks now compiles again.  Untested.
+ * Bugfix: is_empty() had true/false backwards.
+ * Bugfix: made the wrong modification to fix the is_empty() bug
+ * Bugfix: accidental removal of control data set processing.
+ * Testing and fixing FindPeaks new core.
+ * Bugfix: Calcuate controls for control runs.
+ * Adding missing javadoc
+ * MOre verbose messages for FindPeaks on command line error/bootstrap.
+ * Bugfix: saturation does not require auto-threshold.
+ * Make landerwaterman a float accepting value (so it does not depend on autothreshold).
+ * less verbose output for iterator closes where nothing is filtered.                   
+ * less verbose output when reads are not being filtered.
+ * Allow autothreshold when using control or using saturation with MC - but no other conditions.
+ * Working towards functional saturation with MC/LW.
+ * increase size of batches used for MC calculation.  Appears to be aout 5x faster.
+ * MC_Simulation now accepts the coverage instead of the object holding the coverage.
+ * Enhancement: Method allowing SaturationDataHolder to return the coverage for each saturation sub-set.
+ * Enhancement: Pass through function for retreiving coverage from datastores.
+ * Less verbose when chromosome name is empty field (eg, MC sim.)             
+ * Work in progress on FindPeaks - debugging.
+ * Fixing a floating point comparison.
+ * Testing debug - trying to figure out why linear regression for subsamples is always skewed equal to the value of the intercept/slope
+ * Same test as before, n * 100.  
+ * one more commit for trying out an anchoring at 0,0 for linear regression.
+ * Bugfix: only close PW if it is not null.
+ * Enhancement: new function to allow sigma and n to be re-calculated for a given slope and intercept.
+ * Allow alpha value to be modified for control + saturation
+ * Perform the recalculation of sigma and n when the full data set is reapplied.
+ * Rename saturation values for clarity.
+ * control now always uses the Linear Regression 2-step method (slope and intercept from matched peaks only followed by full data set filtering.)
+ * Clean up to Linear Regression 
+ * More verbose output from LinReg.
+ * correct order to operations for LinReg.
+ * Bugfix: printing array length before initializing array.
+ * Slightly shorter printing lines.
+ * Change order of constants in Parameters.java, for easier documentation. (Now alphabetical.)
+ * Bugfix: use alpha * 2 as feed for calculating critical-t value, for the filter_below_only, which uses a 1-sided t-test, not a 2 sided t-test.
+ * Alpha param can now be used with Control (without saturation)
+ * special conversion tool for region to Bed
+ * Bugfix: produce files with .bed extension.
+ * more writing out files.
+ * Renaming datasets for clarity.
+ * Renaming datasets for clarity.
+ * Allow printing of regions from peakpair index and peak desc.
+
+3.3.2.2 - April 23, 2009
+
+ * Bugfix: if negative strand reads are too close to the (0) end of the chromosome, they should be skipped.   Skipping was being bypassed because the add command was occurring too soon, before the skip could be processed.
+
+3.3.2.1 - April 23, 2009
+
+ * Enhancement: PeakDataSet now uses the ReadReader to be able to push back read into a buffer                                                                                                                                                                                              
+ * Bugfix: Suspected error in generating wig files with faulty "peak completed" signal after overlap detection.                         
+ * String Change - SortFiles should clearly mention that the output directory is for the logfile only.                                  
+ * Bugfix: if chromosome name starts with chr, don't add another one!                                                                   
+ * Bugfix: Cleaning up the peak finder has identified rare errors in the wig file - this appears to clean them up.                      
+ * Minor cleanup: removing code that is no longer used - removing TODOs that have been solved.                                          
+ * Be more verbose when using Linear Regression (Perpendicular).  Now specifies slope and intercept, as well as peak pair count before and after.                                                                                                                               
+ * Enhancement: Now added new flag for bypassing filtering done with compare (Requested by Obi)
+ * Experimental single loop peakLocator - precursor to saturation analysis peak locator.
+ * Bugfix: ElandExtended format print out is missing a set of brackets, causing a tab to be missed in forward reads.  (patch provided by Don Maszle)                                                                                                                            
+ * Functioning one-pass peak locators for PET and SET. Ready for threading/saturation.
+ * Drop Support for SliderSNP analysis, since the parties requesting it were not maintaining it any more.
+ * P-values now calculated for peak pairs using Linear Regression Perpendicular.
+ * Regions file now provides P-value of the peaks passing the filter.
+ * update to header of region writer.
+ * RegionsToFeatures includes the p-value of the peaks pair
+ * Truncate p-value printed at 3 decimal places in Regions file.
+ * Bugfix: Missing ReadReader object in FindPeaks build.
+ * new parameter for -bedgraph format output
+ * FindPeaks requires BedGraphWriter class in build.
+ * Enhancement: FindPeaks can now output in BedGraph format
+
+3.3.2.0 - April 21, 2009
+
+ * Bugfix: Error in Build file. StatisticsTools line points to wrong location.
+ * Can now process .map libraries with different chromosome numbers - matching chromosomes on the fly.
+ * Remove debugging comments from Perpendicular based Linear Regression.
+ * Convert all instances of "elandextended" to "elandext" (bug identified by Don Mazle, Mendel Biotechnology)
+ * Bugfix: Completely wrong syntax on a .toArray() call.
+ * Now print out a peak index that matches the one in the regions file.
+ * Update RegionsToFeatures to handle multiple files at once.
+ * RegionsToFeatures now creates output file name appropriately.
+ * Bugfix: close log buffer at end of RegionsToFeatures
+ * Bugfix: Missing linebreak in RegionToFeatures
+ * Bugfix: missing tab in RegionsToFeatures
+ * Change RegionToFeature to print one file per chr, as expected by FindFeatures.
+ * Bugfix: incorrect file name being produced in RegionToFeatures.
+ * FindFeatures now expectes ".features" files.
+ * Bugfix: bound check on Exon_overlap search.
+ * Bugfix: Features must be in the form of chr, start, span.  Forcing span to 1, for now.
+ * A bunch of cleanups (replace slash-n with newline(), where possible.)  
+ * Region to File now pushes knowledge of which is upregulated into comment section.
+ * Comment section now printing out in aberation & overlap files.
+ * Don't keep variables in tests that don't use them.
+ * Bugfix: missing tab in features file.
+ * Bugfix: Division by Zero avoided for VERY small sample sizes (0 - 1 peak.)
+ * Upgrading information passed in header in RegionToFeatures.
+ * Enhancement: A read reader that allow to push back reads if necessary.
+
+3.3.1.10 - April 16, 2009
+
+ * print confidence interval along with alpha.
+ * Bugfix: LinearRegression test no longer required in Parameters.
+
+
+3.3.1.9 - April 16, 2009
+
+ * Cleanup and better error messages in GSC_Aberation_Iterator
+ * Exon_Overlap now handles generic interface to Aberations
+ * Expansion of FindFeatures to handle more types of aberations.
+ * Enhancement: Now printing name of chromosome inside the header of the .regions file.
+ * Modifications to header of Regions file to include the chromosome name and a slightly cleaner interface.
+ * New utility for converting Regions files into "Aberation" style file, for use with FindFeatures.
+ * Updating structure of Aberations to better reflect what's being used, and allow for all the different "aberation types" currently in use.
+ * Use renamed Aberation type for polymorphism -> snp
+ * Bugfix: Mysterious bug in PET/dist_type 3 mode with read from next chromosome being processed too early.  (Found by tcezard)  This commit is for testing purposes - it may not correct the problem.
+ * Cleaning up Region to Features
+ * Adding New method of pairing peaks, which should be more robust and symmetrical
+ * Adding new object to hold temp Peak Pair data for new method
+ * Add new objects to build.xml
+ * Mirror bugfix from earlier with extra reads appearing (from next chromosome) into the section for one chr per file. (Shouldn't be needed, but done for completeness.)
+ * debugged algorithm for performing peak pairing, using a symmetrical algorithm.  Peak sets should now be equivalent regardless of which order the datasets are used. (Note there is now a clear bug in the use of the linear regression - which seems to provide the slope in a manner that is incorrect.)
+ * Removing debugging information from ApplyCompare, and removing non-symmetrical method for pairing peaks.
+ * Override Enerjy warnings
+ * Testing alternative Summation algorithm for Linear regression
+ * Adding compareTo to PeakPairIdx
+ * New linear regression method using BigDecimal values.
+ * Bugfix: Mapview support accidentally left out of the FindPeaks build.  (Bug report from arkay0)
+ * LinearRegression is clearly working (and has been verified) - it's just not exactly what we want, so this is essentially the final version of it.
+ * Break if chromosomes in compare don't match.
+ * Committing work on new linear Regression unit, using perpendicular lines (not heights on x) to do a symmetrical linear regression.
+ * Everything now appears to be working corretly with calculating confidence intervals.
+ * Substituting LinearRegressionPerpendicular for LinearRegression in FindPeaks Build.
+ * Move generic statistics tools out to their own class.
+ * Updating Build.xml to include StatisticsTools class for FindPeaks.
+ * Revert test_linear_Regression back to asymmetric method.
+ * Remove unnecessary iterator in AceWriter
+
+3.3.1.8 - April 6, 2009
+
+ * Enhancement: added -nochr option to ConvertToBed.  (Requested by Mark Robinson)
+ * Auto-reformat of ConvertToAce to follow formatting conventions.
+ * Clean up filtering for linear regression to reduce wasteful computations.
+ * Bugfix: Changing method of peak storage in findPeaks was successful, but overlooked the peak writing method for subpeaks.  This has now been repaired to print out correct portion of peak.
+ * Bugfix in subpeaks - the processing was not always consistent (trimming would not have occured on the final peak within a sub peak stretch) and the coordinates for final peaks with a stretch were not correct.  This also fixes a bug with multiple fixedStep lines in a row in the wig file, which was incorrect.  (Bug identified by David Arenillas)
+
+3.3.1.7 - April 2, 2009
+
+ * Bugfix: off by one error in highest_point calculation
+ * Fix BitOperations to correctly convert byte[] to an int
+ * Bugfix: shorten ends of peak regions, if region passed in is too long.
+ * Remove area and score from peaks.  No longer needed.
+ * Upgrade to MaqMapIterator - now runs ~ 12x as fast.
+ * Bugfix: Bowtie aligner is allowed for Softfiles, but the aligner check wasn't modified to accept "bowtie".  Now fixed. (Bug found by Mark Robinson.)
+ * Bugfix: Bed and Bowtie alignedreads were not assigning a sort_score field, which led to an inability to sort the files with SortFiles.jar. (Bug found by Obi Griffith)
+ * Clean up BitOperations (use constant instead of variable for unsigned byte bit mask.)
+ * Upgrades to use Map objects
+ * Make peak objects smaller (genomic offset + relative coord end position), and remove start position.
+ * Add Map_i and Map_f to FindPeaks build
+ * Add size() to Mapstore.
+ * Bugfix: Problem exists when hashkey and peak are not identical (eg. subpeaks).  This fixes the compare function.
+ * Small class only to get the chromosome contained in the map_header
+ * Bugfix: MaqMapIterator did not correctly handle end of file signal from br.read(b); method.  (Bug predicted by Timothee Cezard)
+ * Add junit framework.
+ * Update the build file for MaqHeaderInfo and change the name of Maq_header_info to MaqHeaderInfo 
+ * PeakStore: only set LB if LB is not yet set.
+ * PeakStore: only set LB if LB is not yet set.
+ * Extra sanity checking for Parameter - apparently this is needed as the production pipeline isn't doing any sanity checking on the values being used for running FindPeaks.
+ * A new (much more compressed) output format, which could be used to replace wig files, for integer only content.
+ * Bugfix: header must explicitly be "track=bedGraph" for BedGraph files
+ * Cleaning up passing of object's internal arrays.  Now use System.arrayCopy()
+ * Cleaning up passing of object's internal arrays.  Now use System.arrayCopy()
+ * Bugfix: Must init arrays before initiating an array copy.
+ * RegionWriter now prints out filename while writing.
+ * Rename Peakdesc.end to .length for clarity
+ * improved get_peak_location() and new get_peak() functions for PeakStore
+ * Bugfix: Subpeaks/Trim were causing an error by writing out incorrect end locations for each region.  This was causing the wigfile to write out to the incorrect location, hiding peaks, and echoing a bug found in 3.3.1.2 (with non-subpeak locations.)   Now fixed, allowing correct wig files to be produced.
+
+3.3.1.6 - March 27, 2009
+
+ * Minor cleanup to build.xml, removing builds for discontinued objects.
+ * Changelog.txt will now be included in future jar distributions.
+ * Remove old Compare Method
+ * Print out window_size in header of Regions file
+ * Minimum is now used for regions as well as peaks files
+ * Bugfix: filtering was being done improperly on LinearRegression compare.  Correct reads should now be retained.
+ * Bugfix: several bugs in discovery and matching of peaks betwen dataset.  
+ * Better error message if aligner type isn't recognized by Generic Align Read Iterator.
+ * Bugfix: attempting to print out Sequence when data not available causes nullPointerException. This was same error as before, since patch was not migrated to other peakwriter output routines. (Bug identified by Jia Huang)
+ * Mark location of upgrades needed to -Control
+ * Make -control fail if binsize is not 1.
+ * Clean up of PeakWriter: much unnecessary (duplicated) code that could be solved with a simple addition of a try/catch writeln() function.
+ * New Region file writer and moved PeakWriter
+ * Build file updated to use new region and peak writers
+ * PeakDataSet and FindPeaks updated to include region and peak writers
+ * ApplyCompare is now more modular, using regionwriter.
+ * Enhancement: upgraded control auto-threshold.  Should now work better. Has hardcoded .80% confidence level, though.
+ * -Auto_threshold now uses a float parameter for contol, if used.
+ * More error checking in BowtieIterator
+
+3.3.1.5 - March 25, 2009
+
+ * Rename Iterator in ConvertToBed
+ * Print Window_size in head of regions file.
+ * Allowing iterations to continue, but return null if the chr size < coverage (Bug identified by Denil Wickrama)
+ * AlignedRead can now write out Bowtie Format.
+ * Bowtie Iterator now saves direct string of snps, for use with AlignedRead outBowtie()
+ * SortFiles now handles Bowtie format.
+ * Bowtie out in SeparateReads
+ * Bugfix: qualities were destroyed when using alignedread to write out to files.  Converting back to string only works with "new String(byte[])" and not with ".toString()"
+ * Adding back missing SVN keywords.
+ * Bugfix: Linear Regression: checking ht #2 outside confidence interval twice, instead of ht1 and ht2.
+ * Add .toString() method to PeakPairIdx for faster debugging.
+ * Fully operational compare method!  (May require post-filtering, however)
+ * Enhancement: propper filtering now in place for the -compare function!
+ 
+3.3.1.4 - March 20, 2009
+
+ * Check for empty chromosomes, which occur when no reads pass filtering for a given chromosome.
+ * Enhancement sequence now requires an integer, which can be used to set the length of the sequence desired.  
+ * Return blank string instead of null, if no sequence is found. (SeqStore)
+ * Updates to build.xml (bugfix and additions)
+ * Bugfix: Incorrect number of parameters tested in SeparateReads. (Found by Jie Zhang)
+ * Missing object for use with ApplyCompare methods.
+ * Bugfix: Eland Extended Iterator now handles unfiltered Export files more gracefully.  (Bug found by "Dave")
+ * Minimum number of parameters for SortFiles is 3, not 2
+ * Updating Build file for ElandExtUtilities and to allow Eland Ext with sort and separate files.
+ * ElandExtIterator now holds Chastity Filter char in this.error2
+ * AlignedRead can now write out in ElandExt format
+ * Remove defunct VugarToBed converter from build.
+ * SeparateReads and SortFiles now support ElandExt format.
+ * More careful setting of parameters on triangle distribution
+ * change upper limit of triangle distribution to 2kb from 300bp (Bugs identified by Jie Zhang)
+ * Converted LinearRegression to use PeakPairIdx, to clean up the ApplyCompare class.
+ * Update all Ensembl Database refs to version 53.
+ * ConvertToBed now uses a generic_alignread_iterator, so will convert anything to bed (=
+ * Bugfix: BowtieToBedFormat missing a parameter
+ * Upgraded ElandIterator to provide better feedback for missing fields.
+ * Upgraded ElandIterator to use split instead of stringTokenizer
+ * Minor cleanup on Eland Iterator
+ * Updating test_linear_regression to give much more information, making it easy to test if the calculations are correct.
+ * Deleting SeparateElandExtendedReads - this function is now handled by SeparateReads.
+ * Bugfix: Bowtie editor missing alignEnd and off by one error.
+ * FindPeaks now checks to make sure files are sorted while processing.
+ * Die if parameter count is incorrect.
+

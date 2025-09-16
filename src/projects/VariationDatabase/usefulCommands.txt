@@ -1,0 +1,75 @@
+#############################
+#   Create a new user       #
+#############################
+
+#from psql prompt, signed on as an admin.
+
+create user [name] with password '......';
+alter group view_only add user [name];
+
+###########################
+#     At Prompt - (on db04.bcgsc.ca for GSC internal users)            
+###########################
+
+cd /opt/postgresql-8.4.1/bin/
+./psql Variations_Human
+
+###########################
+# For deleting all tables #
+###########################
+
+#drop table library;
+#drop table snp;
+#drop table annotation;
+#drop table observations;
+#drop table validation;
+#drop table aligner_param;
+#drop table version;
+#drop table insertions;
+#drop table deletions;
+#vacuum;
+
+################################
+# For deleting entire database #
+################################
+
+# on the command line:
+#dropdb [dbname]
+
+#########################################################
+# For deleting a column - modifications to db structure #
+#########################################################
+
+# in psql:
+# alter table [table name] drop column [column name];  
+#
+
+#########################################################
+# strip carriage returns from a column (eg. comments) #
+#########################################################
+
+# in psql:
+# update library set comments = replace(comments, chr(13),'');
+
+
+
+/*####################################################
+#  drop indices  - use for maintenance only          #
+######################################################*/
+# use these drop index commands when performing update queries.  It is faster to drop indexes
+# and rebuild them than to update with indexes in existence for any large data set. 
+# drop index index_gcpco;
+# drop index index_gcp;
+# drop index index_cp;
+# drop index observations_libid; 
+# drop index observations_snpid; 
+# drop index observations_lbs; 
+# drop index observations_lbsq;
+# drop function process_snp_trigger() CASCADE;
+# drop TRIGGER snp_trigger on SNP;
+
+
+
+
+ 
+

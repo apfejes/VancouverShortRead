@@ -1,0 +1,133 @@
+Vancouver Short Read Analysis Package Release Notes:
+
+Version 4.0.15 - August 18th, 2010
+
+This version corrects a bug in FindPeaks which created overlapping peaks (and 
+associated errors) when wigToBigWig was used.  The bug only manifested in datasets 
+where reads of different lengths were combined into one dataset.  A new database 
+for transcriptome junctions has been added, and the Variation database now has 
+been expanded to include insertions and deletions.  
+
+
+Version 4.0.14 - July 16th, 2010
+
+Several small bugfixes for FindPeaks are included in this version, as well as 2 key
+bugfixes for the compare/control mode, which gave incorrect background values when
+a peak was identified in only one of the input or control samples.  This release
+also includes features such as the SVG Venn diagram generator, the inclusion of indels
+into the variations database and a lot of code updates for working with the Variation
+databases.  Nascent technology is also included in the source code for creating figures 
+from expression data and variations.  Changes are also included in the libraries, such
+as improved snp anysis features, the new SVG writer and upgrades to wig file writing.
+ 
+
+Version 4.0.13 - April 14th, 2010
+
+The majority of work done in this release focuses on the structural variation and
+SNP call database. However, there are several bug fixes that affect findpeaks, 
+as well as the addition of a new flag (-readahead_window) which may be useful 
+for MeDIP or other experiment types where regions of interest are shorter than 
+the fragment length.
+
+
+Version 4.0.12 - January 28th, 2010
+
+This version incorporates several bugfix releases as well as significant work on 
+the SNP database structure and interfaces.  This release also includes upgrades 
+to the latest picard sam/bam parser (v 1.12), dropping support for the Slider 
+alginer, and cleaner output.
+
+Version 4.0.11 - November 19th, 2009
+
+This version is a bugfix release.  It contains a fix for the -dist_type 3 mode 
+(PET or Native length).  Results generated with -dist_type 3 before this release
+may be missing peaks, which will also be missing from the wig file.  
+
+Version 4.0.10 - November 16th, 2009
+
+This version includes several updates of note.  The VSRAP now uses Picard 1.07 
+for reading SAM/BAM files and corrects bugs in the handling of SAM/BAM files.  
+FindPeaks has now been tested on a "large" peak set comprising of 14M+ reads on
+one gene (albumin), and was able to complete the run successfully with a few 
+minor performance tweaks.  Ongoing work on the SNP database structure and API.  
+
+
+Version 4.0.9.2 - November 6th, 2009
+
+Bugfix release: Two minor bugs: Findpeaks did not handle "N"'s in Eland Ext 
+mismatch information, and -wig_step_size was not included in list of valid
+parameters. 
+
+Version 4.0.9.1 - November 5th, 2009
+
+Bugfix release: A bug prevents dist_type 3 from running correctly, due to the
+addition of the "distribution trimming" function.  This has now been disabled
+for dist_type 3 in version 4.0.9.1.  
+
+Version 4.0.9 - November 5th, 2009
+
+This tag provides bug fix updates, new paramters and major changes to the 
+wigwriter code.  Key bug fixes include the fixing of an "off by one" error in
+generating wig file locations for negative strand reads, which placed a 
+spurrious zero at the lower end, as well as rounding errors in the 3rd decimal
+place for values printed in the wig file.   
+
+Two new parameters are now also available: 
+1) -control_type, which allows users to chose between using the 
+"linear-regression-like" method (ideal for comparing similar samples), and 
+the new "Hyperbolic section" method, which is now undergoing testing. (This 
+method appears to function well where control and samples share very little 
+in common, eg, input DNA + ChIP-Seq.) 
+ 
+2) -wig_step_size, this parameter (still being tested), allows for fixed-width 
+style wig files with values other than "fixedwidth=1".  The value displayed is
+the largest value in the range given.
+
+Significant cleaning has also occured in this version, which lays the grounds for 
+modular control methods, which can now be plugged in independently.
+
+
+Version 4.0.8 - October 23rd, 2009 
+
+This tag includes a major bug fix in the read-ahead buffer, which caused peak 
+locations to be stretched beyond their boundaries.  Wig files generated will 
+be correct, but peak definitions will provide overlapping peaks. 
+
+Other bug fixes include: improved support for eland export format, improvements 
+to SAM support, re-enabled support for lander-waterman (although it is still not
+the suggested method) and coverage input for SNP identification is now greater 
+than OR EQUAL to the value provided.  
+
+Many other enhancements: cleaner launching of jar files through replacement of 
+"bootstrap" methods, replaced wig writer for support of fixedstep sizes other
+than 1 and potential support for variable width support, smaller wig files by
+stripping zero values from ends of regions and major changes to SNP database project. 
+
+Version 4.0.7 - September 28th, 2009
+
+This tag includes several bug fixes and updates to the SAM/BAM iterator which 
+wraps around the picard package library, as well as bug fixes to various other
+file utilities.  The tag includes upgrades to the SNP database project, memory
+improvements to ConverToBed and several new sources of code, which are not 
+included (pre-compiled) in the official release.
+
+
+Version 4.0.6 - September 3rd, 2009
+
+This version provides bug fixes and upgrades to the compare and control methods, 
+including changes to the algorithm used to perform the calculation.   It also 
+includes a new class that displays the current version of the package being used
+in all executable applications. 
+
+---------------------------------------------
+
+Version 4.0.5 - september 1st, 2009
+
+This release now requires java 1.6 or greater. Java version 1.5 may be used, 
+but is incompatible with the bam/sam readers.
+
+This release performs several important bugfixes, of which the most important is 
+a major change in the way p-values are calculated and displayed for compare and
+control settings.  Alpha values now provide wider cutoffs - which can be 
+visualized in the "before and after" style pictures produced by Findpeaks.
+

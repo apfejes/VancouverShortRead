@@ -1,0 +1,193 @@
+package src.lib;
+
+/**
+ * @version $Revision: 2582 $
+ * @author 
+ */
+public class BitOperations {
+	/**
+	 * Mask for 64 bit numbers.
+	 */
+	public static final long[] masks = { 0, 0x0000000000000001L, 0x0000000000000003L,
+			0x0000000000000007L, 0x000000000000000FL, 0x000000000000001FL,
+			0x000000000000003FL, 0x000000000000007FL, 0x00000000000000FFL,
+			0x00000000000001FFL, 0x00000000000003FFL, 0x00000000000007FFL,
+			0x0000000000000FFFL, 0x0000000000001FFFL, 0x0000000000003FFFL,
+			0x0000000000007FFFL, 0x000000000000FFFFL, 0x000000000001FFFFL,
+			0x000000000003FFFFL, 0x000000000007FFFFL, 0x00000000000FFFFFL,
+			0x00000000001FFFFFL, 0x00000000003FFFFFL, 0x00000000007FFFFFL,
+			0x0000000000FFFFFFL, 0x0000000001FFFFFFL, 0x0000000003FFFFFFL,
+			0x0000000007FFFFFFL, 0x000000000FFFFFFFL, 0x000000001FFFFFFFL,
+			0x000000003FFFFFFFL, 0x000000007FFFFFFFL, 0x00000000FFFFFFFFL,
+			0x00000001FFFFFFFFL, 0x00000003FFFFFFFFL, 0x00000007FFFFFFFFL,
+			0x0000000FFFFFFFFFL, 0x0000001FFFFFFFFFL, 0x0000003FFFFFFFFFL,
+			0x0000007FFFFFFFFFL, 0x000000FFFFFFFFFFL, 0x000001FFFFFFFFFFL,
+			0x000003FFFFFFFFFFL, 0x000007FFFFFFFFFFL, 0x00000FFFFFFFFFFFL,
+			0x00001FFFFFFFFFFFL, 0x00003FFFFFFFFFFFL, 0x00007FFFFFFFFFFFL,
+			0x0000FFFFFFFFFFFFL, 0x0001FFFFFFFFFFFFL, 0x0003FFFFFFFFFFFFL,
+			0x0007FFFFFFFFFFFFL, 0x000FFFFFFFFFFFFFL, 0x001FFFFFFFFFFFFFL,
+			0x003FFFFFFFFFFFFFL, 0x007FFFFFFFFFFFFFL, 0x00FFFFFFFFFFFFFFL,
+			0x01FFFFFFFFFFFFFFL, 0x03FFFFFFFFFFFFFFL, 0x07FFFFFFFFFFFFFFL,
+			0x0FFFFFFFFFFFFFFFL, 0x1FFFFFFFFFFFFFFFL, 0x3FFFFFFFFFFFFFFFL,
+			0x7FFFFFFFFFFFFFFFL, 0xFFFFFFFFFFFFFFFFL, };
+
+	/**
+	 * Mask for 64 bit numbers.
+	 */
+	public static final long[] masks_highbits = { 0, 0x8000000000000000L,
+			0xC000000000000000L, 0xE000000000000000L, 0xF000000000000000L,
+			0xF800000000000000L, 0xFC00000000000000L, 0xFE00000000000000L,
+			0xFF00000000000000L, 0xFF80000000000000L, 0xFFC0000000000000L,
+			0xFFE0000000000000L, 0xFFF0000000000000L, 0xFFF8000000000000L,
+			0xFFFC000000000000L, 0xFFFE000000000000L, 0xFFFF000000000000L,
+			0xFFFF800000000000L, 0xFFFFC00000000000L, 0xFFFFE00000000000L,
+			0xFFFFF00000000000L, 0xFFFFF80000000000L, 0xFFFFFC0000000000L,
+			0xFFFFFE0000000000L, 0xFFFFFF0000000000L, 0xFFFFFF8000000000L,
+			0xFFFFFFC000000000L, 0xFFFFFFE000000000L, 0xFFFFFFF000000000L,
+			0xFFFFFFF800000000L, 0xFFFFFFFC00000000L, 0xFFFFFFFE00000000L,
+			0xFFFFFFFF00000000L, 0xFFFFFFFF80000000L, 0xFFFFFFFFC0000000L,
+			0xFFFFFFFFE0000000L, 0xFFFFFFFFF0000000L, 0xFFFFFFFFF8000000L,
+			0xFFFFFFFFFC000000L, 0xFFFFFFFFFE000000L, 0xFFFFFFFFFF000000L,
+			0xFFFFFFFFFF800000L, 0xFFFFFFFFFFC00000L, 0xFFFFFFFFFFE00000L,
+			0xFFFFFFFFFFF00000L, 0xFFFFFFFFFFF80000L, 0xFFFFFFFFFFFC0000L,
+			0xFFFFFFFFFFFE0000L, 0xFFFFFFFFFFFF0000L, 0xFFFFFFFFFFFF8000L,
+			0xFFFFFFFFFFFFC000L, 0xFFFFFFFFFFFFE000L, 0xFFFFFFFFFFFFF000L,
+			0xFFFFFFFFFFFFF800L, 0xFFFFFFFFFFFFFC00L, 0xFFFFFFFFFFFFFE00L,
+			0xFFFFFFFFFFFFFF00L, 0xFFFFFFFFFFFFFF80L, 0xFFFFFFFFFFFFFFC0L,
+			0xFFFFFFFFFFFFFFE0L, 0xFFFFFFFFFFFFFFF0L, 0xFFFFFFFFFFFFFFF8L,
+			0xFFFFFFFFFFFFFFFCL, 0xFFFFFFFFFFFFFFFEL, 0xFFFFFFFFFFFFFFFFL, };
+	
+	/**
+	 * Masks for 64 bit numbers.
+	 */
+	public static final long[] masks_singlebit = { 0, 
+		0x8000000000000000L,0x4000000000000000L,0x2000000000000000L,0x1000000000000000L,
+		0x0800000000000000L,0x0400000000000000L,0x0200000000000000L,0x0100000000000000L,
+		0x0080000000000000L,0x0040000000000000L,0x0020000000000000L,0x0010000000000000L,
+		0x0008000000000000L,0x0004000000000000L,0x0002000000000000L,0x0001000000000000L,
+		0x0000800000000000L,0x0000400000000000L,0x0000200000000000L,0x0000100000000000L,
+		0x0000080000000000L,0x0000040000000000L,0x0000020000000000L,0x0000010000000000L,
+		0x0000008000000000L,0x0000004000000000L,0x0000002000000000L,0x0000001000000000L,
+		0x0000000800000000L,0x0000000400000000L,0x0000000200000000L,0x0000000100000000L,
+		0x0000000080000000L,0x0000000040000000L,0x0000000020000000L,0x0000000010000000L,
+		0x0000000008000000L,0x0000000004000000L,0x0000000002000000L,0x0000000001000000L,
+		0x0000000000800000L,0x0000000000400000L,0x0000000000200000L,0x0000000000100000L,
+		0x0000000000080000L,0x0000000000040000L,0x0000000000020000L,0x0000000000010000L,
+		0x0000000000008000L,0x0000000000004000L,0x0000000000002000L,0x0000000000001000L,
+		0x0000000000000800L,0x0000000000000400L,0x0000000000000200L,0x0000000000000100L,
+		0x0000000000000080L,0x0000000000000040L,0x0000000000000020L,0x0000000000000010L,
+		0x0000000000000008L,0x0000000000000004L,0x0000000000000002L,0x0000000000000001L,	};
+	
+	/** Alternating bits masks for 32 bit numbers. - 01010101010101010101010101010101 */
+	public static final int mask32bit01 = 0x55555555;
+	/** Alternating bits masks for 32 bit numbers. - 10101010101010101010101010101010 */
+	public static final int mask32bit10 = 0xAAAAAAAA;
+	
+	/** Alternating bits masks for 64 bit numbers - 0101010101010101010101010101010101010101010101010101010101010101 */
+	public static final long mask64bit01 = 0x5555555555555555L; 
+	/** Alternating bits masks for 64 bit numbers.- 1010101010101010101010101010101010101010101010101010101010101010 */
+	public static final long mask64bit10 = 0xAAAAAAAAAAAAAAAAL; 
+	
+	/** masks for bytes in int */		public static final int mask32_4 = 0x000000FF;
+	/** masks for bytes in int */		public static final int mask32_3 = 0x0000FF00;
+	/** masks for bytes in int */		public static final int mask32_2 = 0x00FF0000;
+	/** masks for bytes in int */		public static final int mask32_1 = 0xFF000000;
+	
+			
+	/** Size of Byte in bits */			public static final int SIZE_OF_BYTE = 8;
+	/** Size of Short in bits */		public static final int SIZE_OF_SHORT = 16;
+	/** Size of Int in bits */			public static final int SIZE_OF_INT = 32;
+	/** Size of Long in bits */			public static final int SIZE_OF_LONG = 64;
+	
+	/** bits to shift when casting int to byte */
+	public static final int SHIFT_8 = 8;
+	/** bits to shift when casting int to byte */
+	public static final int SHIFT_16 = 16;
+	/** bits to shift when casting int to byte */
+	public static final int SHIFT_24 = 24;
+	
+	/** Size of Long in Bytes */		public static final int BYTES_IN_LONG = 8;
+	/** Size of Int in Bytes */			public static final int BYTES_IN_INT = 4;
+	/** Size of Short in Bytes */		public static final int BYTES_IN_SHORT = 2;
+	
+	
+	private BitOperations() {}
+
+	
+	public static final long bytes_to_long(int[] a) {
+		assert (a.length == BYTES_IN_LONG);
+		long z = 0;
+		for (int x = a.length-1; x>= 0; x--) {
+			z <<= (SIZE_OF_BYTE);								//yes, this is extra when z = 0;
+			z += a[x];
+		}
+		return z;
+	}
+
+	/**
+	 * take in an int array, and return the first four ints converted to bytes,
+	 * using little endian notation.
+	 * 
+	 * @param a
+	 *            A series of ints which should only be populated in the final
+	 *            byte position. Ideally, no more than 4, however only the first
+	 *            four will be used
+	 * @return an int representing the value of the bytes in little endian
+	 *         notiation.
+	 */
+	public static final int bytes_to_int(int[] a) {
+		assert (a.length == BYTES_IN_INT);
+		int z = 0;
+		for (int x = a.length-1; x>= 0; x--) {
+			z <<= (SIZE_OF_BYTE);								//yes, this is extra when z = 0;
+			z += a[x];
+		}
+		return z;
+	}
+	
+	public static final int bytes_to_int(byte[] a) {
+		int z = 0;
+		z += (a[3] & mask32_4);
+		z <<= (SIZE_OF_BYTE);
+		z += (a[2] & mask32_4);
+		z <<= (SIZE_OF_BYTE);
+		z += (a[1] & mask32_4);
+		z <<= (SIZE_OF_BYTE);
+		z += (a[0] & mask32_4);
+		return z;
+	}
+	
+	
+	
+	/**
+	 * keep only the lowest byte from an integer
+	 * @param a
+	 * @return the lowest two bytes as a byte.
+	 */
+	public static final byte bytes_to_bytes(int a) {
+		return (byte) (a & 0x00FF);
+	}
+	
+	
+	/**
+	 * intel processors are little endian 
+	 * @param a
+	 * @param b
+	 * @param c
+	 * @param d
+	 * @return
+	 */ 
+	public static final int byte4_to_int(int a, int b, int c, int d) {
+		int z = d;
+		z <<= (SIZE_OF_BYTE);
+		z += c;
+		z <<= (SIZE_OF_BYTE);
+		z += b;
+		z <<= (SIZE_OF_BYTE);
+		z += a;
+		return z;
+		
+	}
+	
+	
+}
